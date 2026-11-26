@@ -79,6 +79,12 @@ ai4science-hpc skills run molecular-esp assets/postprocess_esp.py -- --input esp
 ai4science-hpc skills run vasp-input-generator scripts/generate_vasp_inputs.py -- input.cif --task relax --output-dir results/vasp-input
 ```
 
+## Job lifecycle
+
+See [`SKILL.md`](SKILL.md) for the complete submit / wait / logs / files /
+download workflow, environment setup, software-specific pitfalls, and download
+directory semantics.
+
 ## Files
 
 - `SKILL.md` — agent installation and usage entry point

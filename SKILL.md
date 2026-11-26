@@ -61,7 +61,33 @@ key into a project repository, SKILL.md, logs, or command output.
 The default endpoint is `https://hpc.e2sci.com`; for local PoC testing,
 override it with `AI4SCIENCE_HPC_ENDPOINT`.
 
-## Install the skills
+## Verify the installation
+
+Run these in order:
+
+```powershell
+ai4science-hpc key status
+ai4science-hpc doctor
+ai4science-hpc --json discover
+```
+
+`doctor` checks the local configuration, key, API health, and catalog.
+If `api:discover` is temporarily unavailable, run `discover` again; the CLI
+retries transient read-only discovery failures.
+
+## Discover resources and software
+
+```powershell
+ai4science-hpc --json discover
+ai4science-hpc --json resources 20057
+ai4science-hpc --json software vasp --cluster 20057
+ai4science-hpc --json software orca --cluster 20057
+```
+
+Read `launch_path` and the complete `environment_setup` array from the
+`software` response. Use the returned values verbatim; paths differ by center.
+
+## Install the skill files
 
 ```powershell
 ai4science-hpc skills install --dest .ai4science/skills --force
@@ -73,22 +99,100 @@ Bundled skills:
   post-processing.
 - `vasp-input-generator` — pymatgen VASP input generation.
 
-## Use
+After installing, read the relevant `SKILL.md` before using a specialized
+workflow. For the ORCA/VMD recipe, also read:
 
-```powershell
-ai4science-hpc doctor
-ai4science-hpc --json discover
-ai4science-hpc --json software orca --cluster 20057
+```text
+.ai4science/skills/molecular-esp/references/pitfalls.md
 ```
 
-Skill scripts must run through the binary so they use the embedded Python:
+## Submit a job
+
+Use a `run.sh` for nontrivial commands. This avoids multiline shell quoting and
+makes the job reproducible. `--input` uploads the file and places it under the
+job's `inputs/` directory.
 
 ```powershell
-ai4science-hpc skills run molecular-esp assets/validate_esp.py -- --cubes density.cub totesp.cub
-ai4science-hpc skills run vasp-input-generator scripts/generate_vasp_inputs.py -- input.cif --task relax --output-dir results/vasp-input
+ai4science-hpc submit `
+  --command "bash inputs/run.sh" `
+  --input .\run.sh `
+  --nodes 1 --cpus 8 --wall-time 01:00:00 `
+  --cluster 20057
 ```
 
-The `--` separator is required before arguments intended for the skill script.
+Important options:
+
+- `--command` — command executed from the job work directory
+- `--input` — local file copied to `inputs/`; repeatable
+- `--file-ref` — reuse an already uploaded file
+- `--nodes`, `--cpus`, `--wall-time`, `--queue`
+- `--idempotency-key` — stable key for retry-safe submission
+- `--glibc` / `--exclusive` — advanced SCNet scheduler settings; do not pass
+  them unless the catalog or resource response requires them
+
+The server automatically applies catalog software requirements when it can
+identify the software in the command. `--glibc` must be paired with
+`--exclusive`; passing it for an ordinary shared job can put the job behind a
+full-node allocation.
+
+### Software environment setup
+
+The `environment_setup` field is a list. Execute every entry, in order,
+including all `export` lines. Executing only `module use` / `module load` is
+not enough.
+
+For VASP, the production catalog exposes the licensed POTCAR library through
+`PBE_PP`:
+
+```bash
+cat "$PBE_PP/Si/POTCAR" > POTCAR
+```
+
+Do not assume `PBE_PP` is set by `module load` alone; it is defined by an
+`export` entry in `environment_setup`.
+
+### Software-specific pitfalls
+
+- ORCA 4.1.0 builds on SCNet must run serially (`%pal nprocs 1`); parallel
+  startup can hang. This is documented in `molecular-esp` and its pitfalls.
+- VASP commands must execute the full environment setup before launching.
+- Use `run.sh` plus `bash inputs/run.sh` rather than embedding a long
+  multiline command in `--command`.
+
+## Monitor and collect results
+
+```powershell
+ai4science-hpc wait <job_id> --seconds 900
+ai4science-hpc status <job_id> --detail
+ai4science-hpc logs <job_id> --stream stdout
+ai4science-hpc logs <job_id> --stream stderr
+ai4science-hpc files <job_id>
+```
+
+`wait` exits with code `6` when the timeout expires and the job is still
+running. That is not a job failure; poll again with `status` or `wait`.
+
+Download one file:
+
+```powershell
+ai4science-hpc download <job_id> result.json --out .\outputs\result.json
+```
+
+Download a directory:
+
+```powershell
+ai4science-hpc download-dir <job_id> results --out .\outputs\job-results --format tar.gz
+```
+
+`--out` is a **directory**, not an archive filename. The archive is written as
+`<out>.<format>`; use `--format none` to keep only the flat files. The command
+exits with code `7` if some files fail; inspect its `errors` and `warnings`.
+
+Cancel:
+
+```powershell
+ai4science-hpc cancel <job_id>
+```
 
 ## Notes
 
