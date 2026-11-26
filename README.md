@@ -79,15 +79,25 @@ ai4science-hpc skills run molecular-esp assets/postprocess_esp.py -- --input esp
 ai4science-hpc skills run vasp-input-generator scripts/generate_vasp_inputs.py -- input.cif --task relax --output-dir results/vasp-input
 ```
 
-## Job lifecycle
+## Agent documentation
 
-See [`SKILL.md`](SKILL.md) for the complete submit / wait / logs / files /
-download workflow, environment setup, software-specific pitfalls, and download
-directory semantics.
+This README is the human quickstart. [`SKILL.md`](SKILL.md) is the canonical
+agent entry point: install, key, discovery, the first successful job, and the
+exit-code contract. Detailed material lives in:
+
+- [`references/job-lifecycle.md`](references/job-lifecycle.md) — job states,
+  idempotency, upload resume, cancel, and download semantics.
+- [`references/software-recipes.md`](references/software-recipes.md) — complete
+  `environment_setup`, VASP/POTCAR, ORCA, and scheduler rules.
+- [`references/troubleshooting.md`](references/troubleshooting.md) — failure
+  matrix and retry rules.
+- [`examples/`](examples/) — a `run.sh` template.
 
 ## Files
 
 - `SKILL.md` — agent installation and usage entry point
+- `references/` — detailed agent references
+- `examples/` — job-script template
 - `install.ps1` — per-user installer
 
 The Windows binary is distributed through GitHub Releases, not committed to

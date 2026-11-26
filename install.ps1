@@ -16,6 +16,17 @@ New-Item -ItemType Directory -Path $InstallDir -Force | Out-Null
 Copy-Item -Path (Join-Path $sourceDir "*") -Destination $InstallDir -Recurse -Force
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot "SKILL.md") -Destination $InstallDir -Force
 
+foreach ($name in @("references", "examples")) {
+    $source = Join-Path $PSScriptRoot $name
+    if (Test-Path -LiteralPath $source) {
+        $target = Join-Path $InstallDir $name
+        if (Test-Path -LiteralPath $target) {
+            Remove-Item -LiteralPath $target -Recurse -Force
+        }
+        Copy-Item -LiteralPath $source -Destination $target -Recurse -Force
+    }
+}
+
 if (-not $NoPath) {
     $userPath = [Environment]::GetEnvironmentVariable("Path", "User")
     $entries = @()

@@ -1,204 +1,145 @@
 ---
 name: ai4science-hpc
-description: Install and use the self-contained AI4Science HPC CLI on Windows to submit and manage SCNet jobs.
+description: Install and use the self-contained AI4Science HPC CLI on Windows to submit, monitor, cancel, and retrieve SCNet HPC jobs.
 ---
 
 # AI4Science HPC
 
-This skill installs and uses the self-contained Windows binary. The binary
-includes Python, Pillow, matplotlib, and pymatgen, so the target machine does
-not need Python or `uv`.
+The self-contained Windows x64 CLI submits jobs to SCNet through the AI4Science
+HPC API. The server holds the SCNet credentials; do not call SCNet directly.
 
-## Install
+Use this skill when the user asks to run VASP, ORCA, xtb, or another catalog
+application on SCNet, inspect an existing job, or retrieve its results. Do not
+use it for local-only calculations or software absent from `discover`.
 
-Download the latest Windows release asset:
+## Install and verify (once)
 
-```text
-https://github.com/PKU-YuanGroup/AI4S-Infra/releases/latest
-```
-
-Extract the zip, then run from the extracted directory:
+Download the latest release from
+`https://github.com/PKU-YuanGroup/AI4S-Infra/releases/latest`, extract it, and
+run from the extracted directory:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
-The installer copies the application to
-`%LOCALAPPDATA%\Programs\ai4science-hpc`, adds it to the user `PATH`, and
-verifies the bundled skills. Open a new terminal afterward.
-
-To install without changing `PATH`:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\install.ps1 -NoPath
-```
-
-## API key
-
-The user obtains an API key from the AI4Science website. Ask the user for the
-key, then store it once:
+The installer adds `ai4science-hpc` to the user `PATH`; the binary contains the
+bundled skills. Open a new terminal. Ask the user to store the website API key
+interactively, or pipe it without echoing it:
 
 ```powershell
 ai4science-hpc key set
-```
-
-Paste the key when prompted, or pipe it without echoing:
-
-```powershell
+# or, without echoing:
 $key | ai4science-hpc key set
 ```
 
-The CLI stores the key under the user config directory and reads it
-automatically on every command. Print the exact path with:
+Verify, in order:
 
 ```powershell
-ai4science-hpc key path
-```
-
-`AI4SCIENCE_HPC_KEY` overrides the stored key for automation. Do not write the
-key into a project repository, SKILL.md, logs, or command output.
-
-The default endpoint is `https://hpc.e2sci.com`; for local PoC testing,
-override it with `AI4SCIENCE_HPC_ENDPOINT`.
-
-## Verify the installation
-
-Run these in order:
-
-```powershell
-ai4science-hpc key status
-ai4science-hpc doctor
+ai4science-hpc --json key status
+ai4science-hpc --json doctor
 ai4science-hpc --json discover
 ```
 
-`doctor` checks the local configuration, key, API health, and catalog.
-If `api:discover` is temporarily unavailable, run `discover` again; the CLI
-retries transient read-only discovery failures.
+`doctor` checks configuration, workspace, API health, and discovery. If
+`api:discover` is transiently unavailable, rerun `doctor` or `discover`; do not
+reinstall. Never print, commit, or log the API key.
 
-## Discover resources and software
+## Mental model
+
+- `discover` returns center IDs and software keys.
+- `resources <cluster_id>` returns queues and `free_nodes`.
+- `software <name> --cluster <cluster_id>` returns `launch_path`, the complete
+  `environment_setup` array, `glibc_version`, and `requires_exclusive`.
+- `submit` returns a `job_id`; `--input` files land under `inputs/` in the
+  remote `work_dir`, where `--command` runs.
+- `wait` exit `0` means “terminal”, not “success”. Inspect `data.state`:
+  `completed`, `failed`, and `cancelled` are terminal.
+- `submission_unconfirmed` means the submission result is unknown: poll, never
+  submit a replacement. `cancel_requested` is not final: poll until
+  `cancelled`.
+
+## First successful job
+
+1. Discover a center and inspect the software:
 
 ```powershell
 ai4science-hpc --json discover
-ai4science-hpc --json resources 20057
-ai4science-hpc --json software vasp --cluster 20057
-ai4science-hpc --json software orca --cluster 20057
+ai4science-hpc --json resources <cluster_id>
+ai4science-hpc --json software vasp --cluster <cluster_id>
 ```
 
-Read `launch_path` and the complete `environment_setup` array from the
-`software` response. Use the returned values verbatim; paths differ by center.
+Use `data.items[0].environment_setup` verbatim, in order, including every
+`export` line. Paths differ by center.
 
-## Install the skill files
+2. Put the job logic in `run.sh` and execute it with
+   `--command "bash inputs/run.sh"`. The script must source the complete
+   environment and call the absolute `launch_path`; see
+   `references/software-recipes.md`.
+
+3. Submit with one idempotency key per logical job:
+
+```powershell
+$key = [guid]::NewGuid().ToString()
+ai4science-hpc --json submit `
+  --command "bash inputs/run.sh" `
+  --input .\run.sh `
+  --nodes 1 --cpus 4 --wall-time 01:00:00 `
+  --cluster <cluster_id> --idempotency-key $key
+```
+
+`--input` is repeatable. For large files, pre-upload and use `--file-ref`; see
+`references/job-lifecycle.md`. Do not pass `--glibc` or `--exclusive` unless
+the `software` response or the user explicitly requires them.
+
+4. Wait, then check the state and logs:
+
+```powershell
+ai4science-hpc --json wait <job_id> --seconds 900
+ai4science-hpc --json status <job_id> --detail
+ai4science-hpc --json logs <job_id> --stream stdout
+ai4science-hpc --json logs <job_id> --stream stderr
+```
+
+`wait` exit `6` means still running: poll again, never resubmit. A failed job is
+terminal but returns exit `0`; read stderr and `last_error` before changing
+anything.
+
+5. Retrieve results:
+
+```powershell
+ai4science-hpc --json files <job_id>
+ai4science-hpc --json download <job_id> result.json --out .\outputs\result.json
+ai4science-hpc --json download-dir <job_id> results --out .\outputs\job-results --format zip
+```
+
+`download-dir --out` is a **directory**; the archive is `<out>.<format>`. Exit
+`7` means partial results: read `errors` and retry the missing files.
+
+## Failure and safety
+
+- Exit `3`: missing/invalid key; ask the user, do not loop.
+- Exit `5`: provider/network; retry with the same idempotency key.
+- Exit `6`: `wait` timeout; poll, do not submit a new job.
+- Exit `7`: partial download; retry, do not treat it as complete.
+- Full exit-code matrix: `references/troubleshooting.md`.
+
+Never put the key in a repository, prompt, log, or output. Keep generated
+artifacts under `outputs/`. Ask the user before a full-node or long-wall-time
+job; `--exclusive` can sit behind a busy queue.
+
+## References
+
+- `references/job-lifecycle.md` — states, idempotency, upload resume, cancel,
+  and download semantics.
+- `references/software-recipes.md` — environment setup, VASP/POTCAR, ORCA, and
+  scheduler rules.
+- `references/troubleshooting.md` — exit codes, failure matrix, retry rules.
+
+Install bundled workflows before reading them:
 
 ```powershell
 ai4science-hpc skills install --dest .ai4science/skills --force
 ```
 
-Bundled skills:
-
-- `molecular-esp` — ORCA + Multiwfn + VMD ESP workflow, with local
-  post-processing.
-- `vasp-input-generator` — pymatgen VASP input generation.
-
-After installing, read the relevant `SKILL.md` before using a specialized
-workflow. For the ORCA/VMD recipe, also read:
-
-```text
-.ai4science/skills/molecular-esp/references/pitfalls.md
-```
-
-## Submit a job
-
-Use a `run.sh` for nontrivial commands. This avoids multiline shell quoting and
-makes the job reproducible. `--input` uploads the file and places it under the
-job's `inputs/` directory.
-
-```powershell
-ai4science-hpc submit `
-  --command "bash inputs/run.sh" `
-  --input .\run.sh `
-  --nodes 1 --cpus 8 --wall-time 01:00:00 `
-  --cluster 20057
-```
-
-Important options:
-
-- `--command` — command executed from the job work directory
-- `--input` — local file copied to `inputs/`; repeatable
-- `--file-ref` — reuse an already uploaded file
-- `--nodes`, `--cpus`, `--wall-time`, `--queue`
-- `--idempotency-key` — stable key for retry-safe submission
-- `--glibc` / `--exclusive` — advanced SCNet scheduler settings; do not pass
-  them unless the catalog or resource response requires them
-
-The server automatically applies catalog software requirements when it can
-identify the software in the command. `--glibc` must be paired with
-`--exclusive`; passing it for an ordinary shared job can put the job behind a
-full-node allocation.
-
-### Software environment setup
-
-The `environment_setup` field is a list. Execute every entry, in order,
-including all `export` lines. Executing only `module use` / `module load` is
-not enough.
-
-For VASP, the production catalog exposes the licensed POTCAR library through
-`PBE_PP`:
-
-```bash
-cat "$PBE_PP/Si/POTCAR" > POTCAR
-```
-
-Do not assume `PBE_PP` is set by `module load` alone; it is defined by an
-`export` entry in `environment_setup`.
-
-### Software-specific pitfalls
-
-- ORCA 4.1.0 builds on SCNet must run serially (`%pal nprocs 1`); parallel
-  startup can hang. This is documented in `molecular-esp` and its pitfalls.
-- VASP commands must execute the full environment setup before launching.
-- Use `run.sh` plus `bash inputs/run.sh` rather than embedding a long
-  multiline command in `--command`.
-
-## Monitor and collect results
-
-```powershell
-ai4science-hpc wait <job_id> --seconds 900
-ai4science-hpc status <job_id> --detail
-ai4science-hpc logs <job_id> --stream stdout
-ai4science-hpc logs <job_id> --stream stderr
-ai4science-hpc files <job_id>
-```
-
-`wait` exits with code `6` when the timeout expires and the job is still
-running. That is not a job failure; poll again with `status` or `wait`.
-
-Download one file:
-
-```powershell
-ai4science-hpc download <job_id> result.json --out .\outputs\result.json
-```
-
-Download a directory:
-
-```powershell
-ai4science-hpc download-dir <job_id> results --out .\outputs\job-results --format tar.gz
-```
-
-`--out` is a **directory**, not an archive filename. The archive is written as
-`<out>.<format>`; use `--format none` to keep only the flat files. The command
-exits with code `7` if some files fail; inspect its `errors` and `warnings`.
-
-Cancel:
-
-```powershell
-ai4science-hpc cancel <job_id>
-```
-
-## Notes
-
-- This release is Windows x64 only.
-- The binary does not contain SCNet credentials; the server holds them.
-- The only mandatory user step is providing the website API key once; the
-  agent stores it with `ai4science-hpc key set`.
-- All job submission and file transfer are performed through `ai4science-hpc`;
-  do not call SCNet directly.
+- `.ai4science/skills/molecular-esp/SKILL.md` — ORCA + Multiwfn + VMD ESP.
+- `.ai4science/skills/vasp-input-generator/SKILL.md` — pymatgen VASP inputs.
