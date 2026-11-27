@@ -7,7 +7,13 @@ Use `--json` for machine-readable decisions. The envelope is always:
 ```
 
 `ok` describes whether the command completed; it does not describe whether the
-scientific job succeeded.
+scientific job succeeded. `--json` suppresses transfer progress and doctor
+progress; add `--no-progress` to suppress progress in a non-JSON script. Use
+`--version` to identify the client.
+
+Without `--json`, output is a summary followed by `key: value` fields; complex
+values are pretty-printed JSON. `--json` is the stable machine-readable
+contract. Help and error text use plain Click formatting, not Rich tables.
 
 ## Exit codes
 
@@ -37,11 +43,14 @@ scientific job succeeded.
 | `wait` exit `0` but state is `failed` | Command failed inside the job | Read `stdout`, `stderr`, and `last_error` |
 | `cancel` returns `cancel_requested` | Cancellation is asynchronous | Poll until `cancelled` |
 | `PBE_PP` is empty or `POTCAR` missing | `environment_setup` exports were skipped | Execute every setup line, in order, in the same shell |
+| `LIBRARY_PATH: unbound variable` | `run.sh` used `set -u` while sourcing `env.sh` | Use `set -eo pipefail` |
 | `$'\r': command not found` | `run.sh` has Windows CRLF endings | Normalize to LF before uploading |
+| `status.exclusive` is false but catalog says `requires_exclusive` | Software is hidden inside `run.sh`, so command matching misses it | Submit with `--software <catalog-key>` |
+| ORCA `.out` download returns file-not-found | ORCA output went to scheduler stdout | Use `logs --stream stdout` or `logs --out` |
 | ORCA hangs during startup | Parallel ORCA 4.1 build | Use `%pal nprocs 1`, `--cpus 1`, and the absolute launch path |
 | `download-dir` produced an unusable archive | `--out` was treated as a filename | Pass a directory; archive is `<out>.<format>` |
 | `download-dir` exit `7` | Some files failed | Read `errors`, fix the path/network, rerun |
-| Upload interrupted | Transport failure | Use the returned `resume_upload_id` with `upload --resume` |
+| Upload interrupted | Transport failure | Use the returned `resume_upload_id` with `upload --resume`, or rerun the same upload; an unfinished matching upload is reused |
 | `submit` timed out after upload | Network/server failure | Retry with the **same** `--idempotency-key` |
 | `429` | Rate limited | Wait for `Retry-After`; the CLI retries transient reads |
 | `422` | Invalid request field | Fix the argument; inspect the error message |
@@ -71,3 +80,14 @@ issues.
   environment; it will fail again.
 - Do not turn a `wait` timeout into a new job. The original job is still
   tracked.
+
+## API key storage
+
+`ai4science-hpc key path` prints the key file location. The file contains the
+API key as plain text and is intended for a single-user workstation:
+
+- Treat the file like a password; do not commit, sync, or copy it into a
+  repository.
+- `AI4SCIENCE_HPC_KEY` overrides the file for automation.
+- On a shared machine, use a separate OS account and restrictive filesystem
+  permissions; Windows DPAPI encryption is not implemented in this release.

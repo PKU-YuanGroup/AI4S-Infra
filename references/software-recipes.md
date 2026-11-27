@@ -23,6 +23,11 @@ the same shell that launches the software:
 A common failure is executing only the module lines. When `PBE_PP` or a similar
 path is empty, the cause is almost always a skipped `export` line.
 
+Do **not** use `set -u` while sourcing catalog `env.sh` files. Some center
+environment scripts reference an unset `LIBRARY_PATH`; the common
+`set -euo pipefail` then aborts before the software starts. Use
+`set -eo pipefail` in job scripts.
+
 Write `run.sh` with Unix (LF) line endings. A script created in Windows
 PowerShell may contain CRLF, which `bash` can reject with `$'\r': command not
 found`. If needed, normalize before uploading:
@@ -39,7 +44,7 @@ Put this in `run.sh`, replace the environment block with the complete
 
 ```bash
 #!/usr/bin/env bash
-set -euo pipefail
+set -eo pipefail
 
 # Replace these comment lines with every environment_setup entry, in order.
 # module use ...
@@ -60,6 +65,7 @@ ai4science-hpc --json submit `
   --command "bash inputs/run.sh" `
   --input .\run.sh `
   --input .\POSCAR --input .\INCAR --input .\KPOINTS `
+  --software vasp `
   --nodes 1 --cpus 4 --wall-time 01:00:00 `
   --cluster <cluster_id>
 ```
@@ -108,15 +114,19 @@ serially:
 - Source the complete `environment_setup` before launching.
 - If the output freezes during MPI startup, cancel the job and remove parallel
   settings rather than waiting.
+- ORCA may write its main output only to scheduler stdout rather than a
+  `*.out` file in `work_dir`. Check `files`; if `*.out` is absent, read or save
+  `logs --stream stdout` instead of treating a download 404 as job failure.
 
 The `molecular-esp` skill contains the tested ORCA → Multiwfn → VMD recipe and
 a longer pitfalls list.
 
 ## Scheduler options
 
-- `requires_exclusive: true` means the software expects a full node. The server
-  may apply the catalog's glibc and exclusive settings when it recognizes the
-  software in the command.
+- `requires_exclusive: true` means the software expects a full node. Pass
+  `--software <key>` to `submit`; the server applies that catalog item's
+  `requires_exclusive` and `glibc_version` even when the real command is inside
+  `run.sh`.
 - Do not add `--glibc` to a normal shared job. `--glibc` requires
   `--exclusive` on SCNet, and a full-node allocation can wait much longer.
 - Check `resources <cluster_id>` for `free_nodes`, `free_cpu_cores`, and

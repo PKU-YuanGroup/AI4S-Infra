@@ -36,6 +36,7 @@ $key = [guid]::NewGuid().ToString()
 ai4science-hpc --json submit `
   --command "bash inputs/run.sh" `
   --input .\run.sh `
+  --software vasp `
   --nodes 1 --cpus 4 --wall-time 01:00:00 `
   --cluster <cluster_id> `
   --idempotency-key $key
@@ -49,11 +50,14 @@ Fields that matter:
   input.
 - `--file-ref` reuses an existing upload. Use it for large files or when a
   previous `upload` already completed.
+- `--software` names the catalog key used by the job. The server applies that
+  item's `requires_exclusive` and `glibc_version`; use it whenever the command
+  is a wrapper such as `bash inputs/run.sh`.
 - `--nodes`, `--cpus`, `--gpus`, `--dcus`, `--wall-time`, and `--queue` describe
   the allocation. Start small unless the user asked for specific resources.
-- `--glibc` and `--exclusive` are scheduler settings. Do not pass them
-  manually unless the `software` response or the user explicitly requires
-  them; the server may apply catalog requirements automatically.
+- `--glibc` and `--exclusive` are low-level scheduler settings. Prefer
+  `--software`; do not pass them manually unless the user explicitly requires
+  an override.
 
 ### Idempotency
 
@@ -83,16 +87,20 @@ ai4science-hpc --json upload .\data.bin --name data.bin --resume <upload_id>
 ```
 
 The server checks the file name and size before accepting a resume. A resumed
-upload cannot change the local file.
+upload cannot change the local file. If the process was killed before it could
+return an id, rerunning the same `upload` automatically reuses the matching
+unfinished upload; the result includes `resumed: true`.
 
 ## Wait and status
 
 ```powershell
-ai4science-hpc --json wait <job_id> --seconds 900
+ai4science-hpc --json wait <job_id> --seconds 900 --verbose
 ai4science-hpc --json status <job_id> --detail
 ```
 
 - `wait --seconds` is bounded to 1–3600 seconds; default is 60.
+- `wait --verbose` prints the current state to stderr in an interactive
+  terminal; `--json` remains silent on stdout.
 - `wait` exit `6` means “still not terminal”; it is not a job failure. Poll
   again or use `status`.
 - `wait` exit `0` means “terminal”; inspect `data.state` and `data.is_terminal`.
@@ -113,6 +121,8 @@ ai4science-hpc --json files <job_id> --path <remote_dir> --start 0 --limit 100
 
 - Read `stdout` and `stderr` before changing a failed command.
 - `logs --path` reads a specific remote log file.
+- `logs --out <file>` saves the returned log content locally; use it when a
+  software writes its main output only to scheduler stdout.
 - `files --limit` is capped at 500; `start` paginates.
 - `download-dir` walks subdirectories and paginates internally.
 

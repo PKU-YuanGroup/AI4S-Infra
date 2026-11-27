@@ -36,6 +36,7 @@ Verify, in order:
 
 ```powershell
 ai4science-hpc --json key status
+ai4science-hpc --version
 ai4science-hpc --json doctor
 ai4science-hpc --json discover
 ```
@@ -76,20 +77,24 @@ Use `data.items[0].environment_setup` verbatim, in order, including every
    environment and call the absolute `launch_path`; see
    `references/software-recipes.md`.
 
-3. Submit with one idempotency key per logical job:
+3. Submit with one idempotency key per logical job. Pass `--software` so the
+   server applies the catalog's scheduler requirements instead of guessing from
+   a command string:
 
 ```powershell
 $key = [guid]::NewGuid().ToString()
 ai4science-hpc --json submit `
   --command "bash inputs/run.sh" `
   --input .\run.sh `
+  --software vasp `
   --nodes 1 --cpus 4 --wall-time 01:00:00 `
   --cluster <cluster_id> --idempotency-key $key
 ```
 
 `--input` is repeatable. For large files, pre-upload and use `--file-ref`; see
 `references/job-lifecycle.md`. Do not pass `--glibc` or `--exclusive` unless
-the `software` response or the user explicitly requires them.
+the `software` response or the user explicitly requires them; `--software`
+handles catalog requirements.
 
 4. Wait, then check the state and logs:
 

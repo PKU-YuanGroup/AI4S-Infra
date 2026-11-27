@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-set -euo pipefail
+set -eo pipefail
 
 # 1. Replace this block with the complete environment_setup array returned by
 #    `ai4science-hpc --json software <name> --cluster <cluster_id>`.
