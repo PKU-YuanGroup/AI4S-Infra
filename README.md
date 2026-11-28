@@ -1,119 +1,149 @@
+<div align="center">
+
 # AI4S-Infra
 
-**Scientific computing, professional scientific visualization, and experiment notebooks — delivered as agent skills.**
+### 把科研计算、科学制图与实验记录，交给你的 Agent
 
-[English](README.md) | [简体中文](README.zh-CN.md)
+**一句话接入 · 自然语言驱动 · 结果回传本地**
 
-**Launched by the Peking University–YuanKong Intelligence AI Joint Research Laboratory.**
+![HPC](https://img.shields.io/badge/ai4science--hpc-Available-2ea44f?style=flat-square)
+![Agent](https://img.shields.io/badge/Codex%20%7C%20Claude%20Code-Agent--Ready-7c3aed?style=flat-square)
+![Figure](https://img.shields.io/badge/ai4science--figure-Coming%20Soon-orange?style=flat-square)
+![ELN](https://img.shields.io/badge/ai4science--eln-Coming%20Soon-orange?style=flat-square)
 
-AI4S-Infra brings scientific workflows to researchers through the agents they
-already use, including **Codex, Claude Code, and other skill-compatible agent
-products**. Our goal is simple: **add a skill in one step, then describe your
-research task in natural language**. The agent uses the skill's instructions,
-tools, and workflows to help carry out the work.
+**北京大学—元空AI联合实验室**
 
-We are building skills around three core capabilities:
+[简体中文](README.md) | [English](README.en.md)
 
-| Skill | Capability | Status | Scope |
-| --- | --- | --- | --- |
-| `ai4science-hpc` | Scientific computing sandboxes | **Available** | Computational workflows across disciplines, including bioinformatics, materials and molecular calculations, protein structure prediction, and molecular dynamics simulation. Current coverage is described below. |
-| `ai4science-figure` | Professional scientific visualization | **Coming soon** | Analysis plots, molecular and materials visualizations, and publication-ready figures. |
-| `ai4science-eln` | Scientific experiment notebooks | **Coming soon** | Recording methods, inputs, parameters, execution history, results, and artifacts so research can be reviewed and reproduced. |
+</div>
 
-These describe the project's scope. Currently, **only `ai4science-hpc` is available**, focusing on **Windows-based access to remote HPC computing**. `ai4science-figure` and `ai4science-eln` are not yet available to install; broader computing domain coverage is also a direction for expansion.
+> **面向生物信息、蛋白质结构预测、分子动力学、材料与分子计算等科研场景。**
 
-## Quick start
+| 🧪 科学计算 | 🎨 专业科学制图 | 📓 实验记录本 |
+| :---: | :---: | :---: |
+| **`ai4science-hpc`** | **`ai4science-figure`** | **`ai4science-eln`** |
+| **Available · 已可用** | **Coming soon · 即将推出** | **Coming soon · 即将推出** |
+| 远程超算作业、软件发现、任务提交与结果回传 | 论文级科研图件、分子与材料可视化 | 记录方法、参数、执行过程与结果 |
 
-### Option 1: Ask your agent to install it (recommended)
+### 一句话交给 Agent
 
-Paste this sentence into Codex, Claude Code, or another skill-compatible agent:
+> [!TIP]
+> 把这句话发给 Codex、Claude Code 或其他支持 Skill 的 Agent：
+>
+> 「请从 https://github.com/PKU-YuanGroup/AI4S-Infra/ 安装 ai4science-hpc Skill 和本地客户端，按照 SKILL.md 完成配置，引导我设置 API Key，然后帮我执行科研计算任务。」
 
-> Install the ai4science-hpc skill and YuanKong HPC local service from https://github.com/PKU-YuanGroup/AI4S-Infra/, follow SKILL.md to set it up, guide me through setting my API key in the local terminal, and then use it to help me run high-performance computing tasks.
-
-This follows the agent-led setup approach on the
-[Open Compute page](https://www.e2sci.com/app/open-compute). The agent follows
-the repository instructions to install and verify the client; you complete
-the interactive API key setup in your local terminal. The current computing
-client requires Windows x64.
-
-### Option 2: Add the skill from the command line
-
-From your research project directory, run:
+也可以从命令行添加 Skill：
 
 ```sh
 npx skills add PKU-YuanGroup/AI4S-Infra --skill ai4science-hpc
 ```
 
-Choose your agent, such as Codex or Claude Code, when prompted. The
-[Skills CLI](https://github.com/vercel-labs/skills) requires Node.js 22.20 or
-later and installs to the current project by default; add `-g` to make the
-skill available across projects.
+| 🚀 1 句话接入 | 📦 开箱即用 | 🧪 真实科研工作流 | 🔁 全流程可恢复 |
+| :---: | :---: | :---: | :---: |
+| 把链接交给 Agent，自动安装、配置、验证 | Windows 客户端内置 Python、Pillow、matplotlib、pymatgen | VASP、ORCA、xtb、分子 ESP 等场景已打通 | 幂等提交、断点续传、日志查看、结果下载 |
 
-This adds the agent instructions in [`SKILL.md`](SKILL.md) and their supporting
-references. The current computing workflow also requires the Windows x64 CLI
-and an AI4Science API key; follow the setup below, or ask your agent to guide
-you through it. Adding the skill does not install the computing runtime or
-configure your account.
+> **自然语言任务 → Agent 选择 Skill → 远程超算执行 → 日志与结果回传 → 本地出图**
 
-Once setup is complete, try asking your agent:
+### 30 秒上手
 
-> Use the AI4Science HPC skill to check available compute centers and software,
-> prepare VASP relaxation inputs from my CIF file, and show me the job plan
-> before submitting it. Download the results when it finishes.
+| 步骤 | 做什么 |
+| :---: | --- |
+| **1** | 把上面的句子发给 Agent |
+| **2** | 按提示在本地终端设置 API Key |
+| **3** | 直接用自然语言描述科研任务 |
 
-## Workflows bundled with ai4science-hpc
+Agent 会按照 Skill 中的操作指南完成资源发现、脚本准备、任务提交、状态监控和结果下载。
 
-| Skill / workflow | What it provides |
+---
+
+## 你可以让 Agent 做什么
+
+- **VASP**：从 CIF 结构生成输入，提交结构优化或静态计算，完成后取回结果。
+- **ORCA**：提交分子优化、单点能等计算，读取日志与输出文件。
+- **xtb**：运行半经验量子化学计算，整理能量和结构结果。
+- **分子 ESP**：完成 ORCA → Multiwfn → VMD → 本地 PNG 的完整静电势出图流程。
+- **更多软件**：通过 `discover` 查看当前可用的计算中心、队列和软件。
+
+## 内置科研工作流
+
+| 工作流 | 提供的能力 |
 | --- | --- |
-| `molecular-esp` | An ORCA → Multiwfn → VMD molecular electrostatic potential workflow, with local image post-processing. Bundled with the CLI. |
-| `vasp-input-generator` | Generate VASP inputs from structures using pymatgen. Bundled with the CLI. |
+| `molecular-esp` | ORCA → Multiwfn → VMD 分子静电势工作流，以及本地图像后处理。 |
+| `vasp-input-generator` | 使用 pymatgen 从结构文件生成 VASP 输入。 |
 
-The `ai4science-hpc` skill discovers compute centers and software, and submits,
-monitors, cancels, and retrieves SCNet HPC jobs through the AI4Science HPC API.
-The current client runs on **Windows x64**. Available applications and resources depend on the live software
-catalog returned by `discover`; the research areas above do not imply that
-every application is available in the current release.
+安装工作流文件：
 
-## Set up the computing client
+```powershell
+ai4science-hpc skills install --dest .ai4science/skills --force
+```
 
-### 1. Download and install
+执行前让 Agent 阅读 `.ai4science/skills/` 下对应的 `SKILL.md`。`--force` 会覆盖已安装的工作流文件。
 
-Download `ai4science-hpc-<version>-windows-x64.zip` from the
-[latest release](https://github.com/PKU-YuanGroup/AI4S-Infra/releases/latest)
-and extract the complete archive. Open PowerShell in the extracted directory:
+## 为什么可靠
+
+- **完整任务生命周期**：上传输入、提交、等待、状态、日志、文件列表、结果下载、取消，一条链路完成。
+- **幂等提交**：网络超时或重试不会重复创建作业。
+- **断点续传**：大文件中断后继续上传，不需要从头再来。
+- **清晰的状态与错误**：区分运行超时、作业失败、部分下载和平台错误，方便 Agent 自动判断。
+- **机器可读输出**：所有命令支持 `--json`，退出码稳定，适合 Agent 和脚本调用。
+- **真实作业验证**：VASP、ORCA、xtb、分子 ESP 全链路、断点续传和失败恢复均已实测。
+
+## 快速开始
+
+### 方式一：让 Agent 安装（推荐）
+
+把前面的一句话发给 Codex、Claude Code 或其他支持 Skill 的 Agent。Agent 会：
+
+1. 添加 `ai4science-hpc` Skill；
+2. 下载并安装本地客户端；
+3. 引导你设置 API Key；
+4. 执行 `doctor` 和 `discover` 验证环境；
+5. 根据你的科研任务准备并提交作业。
+
+Windows 客户端由 Agent 从 GitHub Releases 下载，目标机器不需要单独安装 Python 或 `uv`。
+
+### 方式二：手动添加 Skill
+
+在科研项目目录中运行：
+
+```sh
+npx skills add PKU-YuanGroup/AI4S-Infra --skill ai4science-hpc
+```
+
+按提示选择 Codex、Claude Code 等目标 Agent。
+[Skills CLI](https://github.com/vercel-labs/skills) 需要 Node.js 22.20 或更新版本，默认安装到当前项目；添加 `-g` 可供多个项目共用。
+
+这一步只添加 Agent 操作指南，不会安装计算客户端或配置账号。计算客户端需要按下面的步骤单独安装。
+
+### 安装 Windows 客户端
+
+从 [最新版本发布页](https://github.com/PKU-YuanGroup/AI4S-Infra/releases/latest) 下载 `ai4science-hpc-<version>-windows-x64.zip`，完整解压后，在解压目录打开 PowerShell：
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
-The release bundles Python, Pillow, matplotlib, and pymatgen; no separate
-Python or `uv` installation is needed. The installer copies the application to
-`%LOCALAPPDATA%\Programs\ai4science-hpc` and adds it to the user `PATH`.
-Use `-NoPath` to skip the PATH change or `-InstallDir <path>` to choose another
-location. Open a new terminal after installation.
+发布包内置 Python、Pillow、matplotlib 和 pymatgen，无需单独安装 Python 或 `uv`。安装器默认将程序复制到 `%LOCALAPPDATA%\Programs\ai4science-hpc`，并加入用户 `PATH`。使用 `-NoPath` 可跳过 PATH 修改，使用 `-InstallDir <path>` 可指定安装位置。
 
-The installer needs the complete release archive, including the executable;
-cloning this repository alone does not provide the runtime.
+安装完成后，请打开新的终端。
 
-### 2. Configure your API key
+### 配置 API Key
 
-Obtain your API key from the AI4Science website, then store it interactively:
+从 AI4Science 网站获取 API Key，通过交互方式保存：
 
 ```powershell
 ai4science-hpc key set
 ```
 
-You can also pipe an existing variable without echoing the key:
+也可以通过已有变量传入，避免回显密钥：
 
 ```powershell
 $key | ai4science-hpc key set
 ```
 
-The key is stored in the user config directory and reused automatically.
-`ai4science-hpc key path` prints its location. Keep the key out of prompts,
-repositories, and logs.
+密钥保存在用户配置目录中，后续自动复用。`ai4science-hpc key path` 可查看具体位置。请勿将密钥写入对话、代码仓库或日志。
 
-### 3. Verify and discover
+### 检查环境
 
 ```powershell
 ai4science-hpc --json key status
@@ -122,50 +152,29 @@ ai4science-hpc --json doctor
 ai4science-hpc --json discover
 ```
 
-Your agent can then follow [`SKILL.md`](SKILL.md) to inspect resources,
-prepare a job script, submit a job, monitor it, and download results.
+随后，Agent 可以按照 [`SKILL.md`](SKILL.md) 检查资源、准备任务脚本、提交计算、监控状态并下载结果。
 
-## Use the bundled scientific workflows
+## 文档导航
 
-Extract the bundled workflow skills into your current project:
+本 README 面向科研人员，是快速入门和使用说明。[`SKILL.md`](SKILL.md) 是 Agent 的主要操作入口，包含安装、资源发现、首次成功提交任务和命令退出码约定。
 
-```powershell
-ai4science-hpc skills install --dest .ai4science/skills --force
-```
-
-This extracts workflow files for your agent to read; it is separate from
-adding the main skill to your agent. Have the agent read the relevant
-`SKILL.md` under `.ai4science/skills/` before running a workflow. `--force`
-overwrites existing installed workflow files.
-
-Run workflow scripts through the CLI to use its embedded Python and dependencies:
-
-```powershell
-ai4science-hpc skills run molecular-esp assets/postprocess_esp.py -- --input esp_iso.tga --output esp.png
-ai4science-hpc skills run vasp-input-generator scripts/generate_vasp_inputs.py -- input.cif --task relax --output-dir results/vasp-input
-```
-
-## Documentation
-
-This README is the researcher quickstart. [`SKILL.md`](SKILL.md) is the
-canonical agent entry point for installation, discovery, the first successful
-job, and command exit codes.
-
-| Resource | Contents |
+| 资料 | 内容 |
 | --- | --- |
-| [`references/job-lifecycle.md`](references/job-lifecycle.md) | Job states, idempotency, upload resume, cancellation, and downloads. |
-| [`references/software-recipes.md`](references/software-recipes.md) | Environment setup, VASP/POTCAR, ORCA, and scheduler requirements. |
-| [`references/troubleshooting.md`](references/troubleshooting.md) | Failure matrix, exit codes, and retry rules. |
-| [`examples/`](examples/) | Job-script template and instructions for adapting it. |
-| [`install.ps1`](install.ps1) | Per-user Windows client installer. |
+| [`references/job-lifecycle.md`](references/job-lifecycle.md) | 任务状态、幂等提交、断点续传、取消与结果下载。 |
+| [`references/software-recipes.md`](references/software-recipes.md) | 环境配置、VASP/POTCAR、ORCA 及调度要求。 |
+| [`references/troubleshooting.md`](references/troubleshooting.md) | 故障排查、退出码及重试规则。 |
+| [`examples/`](examples/) | 任务脚本模板及修改说明。 |
+| [`install.ps1`](install.ps1) | Windows 用户级客户端安装器。 |
 
-The Windows binary and bundled workflows are distributed through GitHub
-Releases, not committed to this repository.
+Windows 可执行程序和内置工作流通过 GitHub Releases 分发，不提交到本仓库。
 
-## Contribute
+## 当前限制
 
-Contributions that help researchers use agents for scientific work are welcome:
-new domain skills, reproducible computing recipes, scientific visualization
-workflows, experiment notebook integrations, and documentation improvements.
-Open an issue to describe a research use case or propose a workflow, or submit
-a pull request with the relevant instructions and examples.
+- 当前计算客户端为 **Windows x64**，macOS 和 Linux 客户端尚未开放。
+- 使用前需要从 AI4Science 网站获取 API Key。
+- 实际可用的计算中心和软件以 `discover` 返回的实时目录为准；不同中心、不同队列的软件和资源可能不同。
+- `ai4science-figure` 和 `ai4science-eln` 仍在开发中，暂未开放安装。
+
+## 参与贡献
+
+欢迎贡献帮助科研人员通过 Agent 完成科学工作的内容：学科专用 Skill、可复现的计算流程、科学制图工作流、实验记录本集成及文档改进。可以通过 Issue 描述科研需求或提出工作流建议，也可以提交包含操作指南和示例的 Pull Request。
