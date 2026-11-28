@@ -85,10 +85,10 @@ ai4science-hpc skills run vasp-input-generator scripts/generate_vasp_inputs.py -
 ## Why it is reliable
 
 - **Complete job lifecycle**: upload inputs, submit, wait, inspect status and logs, list files, download results, and cancel.
-- **Idempotent submission**: timeouts and retries do not create duplicate jobs.
+- **Idempotent submission**: with `--idempotency-key`, timeouts and retries do not create duplicate jobs.
 - **Resumable uploads**: continue a large transfer after an interruption instead of starting over.
 - **Clear state and error semantics**: distinguish pending jobs, failed jobs, partial downloads, and provider errors.
-- **Machine-readable output**: every command supports `--json`, with stable exit codes for agents and scripts.
+- **Machine-readable output**: management and job commands support `--json`, with stable exit codes for agents and scripts; `skills run` output and exit codes are determined by the script it runs.
 - **Validated with real jobs**: VASP, ORCA, xtb, the molecular ESP workflow, interrupted transfers, and recovery were tested end to end.
 
 ## Quick start
