@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "name": "vasp-input-generator",
+  "slug": "vasp-input-generator",
+  "description": "Prepare baseline VASP relaxation or static input files for an inorganic crystal.",
+  "runtime_mode": "script",
+  "requires": [],
+  "python_dependencies": {
+    "pymatgen": ">=2025.1.0"
+  },
+  "scripts": ["scripts/generate_vasp_inputs.py"]
+}

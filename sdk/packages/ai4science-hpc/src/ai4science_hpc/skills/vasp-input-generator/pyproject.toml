@@ -1,0 +1,4 @@
+[project]
+name='vasp-input-generator'
+version='0.1.0'
+dependencies=['pymatgen>=2025.1.0']

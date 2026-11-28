@@ -1,0 +1,15 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ai4science-hpc-common"
+version = "0.1.0"
+description = "Shared schemas for the AI4Science HPC SDK and server."
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "AI4Science HPC contributors" }]
+dependencies = ["pydantic>=2.7"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ai4science_hpc_common"]

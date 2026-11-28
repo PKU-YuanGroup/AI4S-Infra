@@ -1,59 +1,87 @@
 [CmdletBinding()]
 param(
-    [string]$InstallDir = (Join-Path $env:LOCALAPPDATA "Programs\ai4science-hpc"),
-    [switch]$NoPath
+    [string]$Version = "",
+    [string]$ReleaseBase = "",
+    [string]$WheelDir = $env:AI4SCIENCE_HPC_WHEEL_DIR
 )
 
 $ErrorActionPreference = "Stop"
 
-$sourceDir = Join-Path $PSScriptRoot "ai4science-hpc"
-$sourceExe = Join-Path $sourceDir "ai4science-hpc.exe"
-if (-not (Test-Path -LiteralPath $sourceExe)) {
-    throw "ai4science-hpc.exe not found under $sourceDir. Extract the complete release zip first."
+if (-not $Version) {
+    if ($env:AI4SCIENCE_HPC_VERSION) {
+        $Version = $env:AI4SCIENCE_HPC_VERSION
+    } else {
+        $Version = "0.1.0"
+    }
+}
+if (-not $ReleaseBase) {
+    if ($env:AI4SCIENCE_HPC_RELEASE_BASE) {
+        $ReleaseBase = $env:AI4SCIENCE_HPC_RELEASE_BASE
+    } else {
+        $ReleaseBase = "https://github.com/PKU-YuanGroup/AI4S-Infra/releases/download/v$Version"
+    }
+}
+$ReleaseBase = $ReleaseBase.TrimEnd("/")
+
+function Add-UvToPath {
+    $localBin = Join-Path $env:USERPROFILE ".local\bin"
+    if (Test-Path -LiteralPath $localBin) {
+        $env:Path = "$localBin;$env:Path"
+    }
 }
 
-New-Item -ItemType Directory -Path $InstallDir -Force | Out-Null
-Copy-Item -Path (Join-Path $sourceDir "*") -Destination $InstallDir -Recurse -Force
-Copy-Item -LiteralPath (Join-Path $PSScriptRoot "SKILL.md") -Destination $InstallDir -Force
+Add-UvToPath
+if (-not (Get-Command uv -ErrorAction SilentlyContinue)) {
+    Write-Host "Installing uv..."
+    Invoke-RestMethod https://astral.sh/uv/install.ps1 | Invoke-Expression
+    Add-UvToPath
+}
+if (-not (Get-Command uv -ErrorAction SilentlyContinue)) {
+    throw "uv was installed but is not on PATH. Open a new terminal and rerun this script."
+}
 
-foreach ($name in @("references", "examples")) {
-    $source = Join-Path $PSScriptRoot $name
-    if (Test-Path -LiteralPath $source) {
-        $target = Join-Path $InstallDir $name
-        if (Test-Path -LiteralPath $target) {
-            Remove-Item -LiteralPath $target -Recurse -Force
+$tempDir = $null
+try {
+    if ($WheelDir) {
+        $wheelSource = $WheelDir
+    } else {
+        $tempDir = Join-Path ([System.IO.Path]::GetTempPath()) ("ai4science-hpc-" + [guid]::NewGuid().ToString("N"))
+        New-Item -ItemType Directory -Path $tempDir -Force | Out-Null
+        Write-Host "Installing from GitHub release wheels..."
+        foreach ($name in @(
+            "ai4science_hpc_common-$Version-py3-none-any.whl",
+            "ai4science_hpc-$Version-py3-none-any.whl"
+        )) {
+            Invoke-WebRequest -Uri "$ReleaseBase/$name" -OutFile (Join-Path $tempDir $name) -UseBasicParsing
         }
-        Copy-Item -LiteralPath $source -Destination $target -Recurse -Force
+        $wheelSource = $tempDir
+    }
+
+    if (-not (Test-Path -LiteralPath $wheelSource -PathType Container)) {
+        throw "Wheel directory not found: $wheelSource"
+    }
+
+    & uv tool install --force --python 3.11 --find-links $wheelSource "ai4science-hpc[esp,vasp]"
+    if ($LASTEXITCODE -ne 0) {
+        throw "uv tool install failed with exit code $LASTEXITCODE."
+    }
+}
+finally {
+    if ($tempDir -and (Test-Path -LiteralPath $tempDir)) {
+        Remove-Item -LiteralPath $tempDir -Recurse -Force
     }
 }
 
-if (-not $NoPath) {
-    $userPath = [Environment]::GetEnvironmentVariable("Path", "User")
-    $entries = @()
-    if ($userPath) {
-        $entries = $userPath -split ";" | Where-Object { $_ }
-    }
-    if (-not ($entries -contains $InstallDir)) {
-        $newPath = (@($entries) + $InstallDir) -join ";"
-        [Environment]::SetEnvironmentVariable("Path", $newPath, "User")
-    }
-    $env:Path = "$InstallDir;$env:Path"
+$toolBin = (& uv tool dir --bin).Trim()
+if ($LASTEXITCODE -eq 0 -and $toolBin -and (Test-Path -LiteralPath $toolBin)) {
+    $env:Path = "$toolBin;$env:Path"
 }
 
-$exe = Join-Path $InstallDir "ai4science-hpc.exe"
-Write-Host "Installed AI4Science HPC to $InstallDir"
 Write-Host ""
-Write-Host "Installed skills:"
-& $exe --json skills list
+Write-Host "Installed AI4Science HPC."
 Write-Host ""
 Write-Host "Next steps:"
 Write-Host "  ai4science-hpc key set"
 Write-Host "  ai4science-hpc doctor"
-if ($NoPath) {
-    Write-Host ""
-    Write-Host "PATH was not changed. Run the executable with:"
-    Write-Host "  $exe"
-} else {
-    Write-Host ""
-    Write-Host "Open a new terminal so the updated user PATH is available."
-}
+Write-Host ""
+Write-Host "If the command is not found, open a new terminal."

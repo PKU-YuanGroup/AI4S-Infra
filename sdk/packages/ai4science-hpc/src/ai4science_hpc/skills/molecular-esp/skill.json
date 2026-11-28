@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "name": "molecular-esp",
+  "slug": "molecular-esp",
+  "description": "Render publication-quality molecular electrostatic potential (ESP) surfaces using ORCA + Multiwfn + VMD on SCNet HPC, with local post-processing.",
+  "runtime_mode": "instruction",
+  "requires": ["hpc.orca", "hpc.multiwfn", "hpc.vmd"],
+  "python_dependencies": {
+    "Pillow": ">=10",
+    "matplotlib": ">=3.7"
+  },
+  "source": {
+    "repository": "internal",
+    "path": "skills/molecular-esp",
+    "license": "internal validated recipe; rendered figures must cite Multiwfn (Lu & Chen, J. Comput. Chem. 33, 580 (2012); PCPP 23, 20323 (2021)) and VMD (Humphrey et al., J. Molec. Graphics 14, 33 (1996))",
+    "adapted": "Converted from the team's tested ESP workflow (ORCA 4.1.0-openmmpi313 + Multiwfn 3.8 + VMD 1.9.3, p-phenylenediamine B3LYP-D3(BJ)/def2-TZVP benchmark, 2026-11)."
+  }
+}

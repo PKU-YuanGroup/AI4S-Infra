@@ -40,7 +40,7 @@ npx skills add PKU-YuanGroup/AI4S-Infra --skill ai4science-hpc
 
 | 🚀 One-sentence setup | 📦 Ready to run | 🧪 Real workflows | 🔁 Recoverable jobs |
 | :---: | :---: | :---: | :---: |
-| Let your agent install, configure, and verify | The client bundles Python, Pillow, matplotlib, and pymatgen | VASP, ORCA, xtb, and molecular ESP workflows are connected | Idempotent submission, resumable uploads, logs, and downloads |
+| Let your agent install, configure, and verify | The installer prepares Python and scientific dependencies | VASP, ORCA, xtb, and molecular ESP workflows are connected | Idempotent submission, resumable uploads, logs, and downloads |
 
 <p align="center">
   <img src="assets/hero-workflow.png" alt="From a natural-language task to remote HPC execution and scientific results" width="100%">
@@ -103,7 +103,7 @@ Send the sentence above to Codex, Claude Code, or another skill-compatible agent
 4. Run `doctor` and `discover` to verify the environment;
 5. Prepare and submit jobs for your research task.
 
-The local client is downloaded from GitHub Releases. The target machine does not need a separate Python or `uv` installation.
+The target machine does not need Python, pip, or conda preinstalled; the installer prepares uv and Python, then installs the client from GitHub release wheels.
 
 <p align="center">
   <img src="assets/apply.png" alt="Agent automatically installs and verifies the AI4S-Infra client" width="100%">
@@ -122,18 +122,27 @@ Choose Codex, Claude Code, or another agent when prompted. The
 
 This adds the agent instructions only. It does not install the computing client or configure your account; follow the steps below for the client.
 
-### Install the Windows client
+### Windows / Linux / macOS
 
-Download `ai4science-hpc-<version>-windows-x64.zip` from the
-[latest release](https://github.com/PKU-YuanGroup/AI4S-Infra/releases/latest), extract the complete archive, and open PowerShell in the extracted directory:
+All three platforms use the same uv + GitHub release wheel installation.
+
+Windows PowerShell:
 
 ```powershell
+Invoke-WebRequest -Uri "https://github.com/PKU-YuanGroup/AI4S-Infra/releases/latest/download/install.ps1" -OutFile install.ps1
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
-The release bundles Python, Pillow, matplotlib, and pymatgen. The installer copies the application to `%LOCALAPPDATA%\Programs\ai4science-hpc` and adds it to the user `PATH`. Use `-NoPath` to skip the PATH change or `-InstallDir <path>` to choose another location.
+Linux / macOS:
 
-Open a new terminal after installation.
+```bash
+curl -fsSLO https://github.com/PKU-YuanGroup/AI4S-Infra/releases/latest/download/install.sh
+bash install.sh
+```
+
+The installer prepares uv and Python, then installs `ai4science-hpc[esp,vasp]` from the GitHub release wheels. The CLI package itself does not come from PyPI; its Python dependencies are resolved from PyPI by uv. uv manages the Python environment, so you do not need to install Python, pip, or conda manually.
+
+The `ai4science-hpc` executable is usually placed in `~/.local/bin`; add that directory to `PATH` or open a new terminal if it is not found.
 
 ### Configure the API key
 
@@ -162,6 +171,24 @@ ai4science-hpc --json discover
 
 The agent can then follow [`SKILL.md`](SKILL.md) to inspect resources, prepare job scripts, submit jobs, monitor progress, and download results.
 
+## Source and development
+
+The client SDK source lives in [`sdk/`](sdk/). This repository contains the client and shared schemas. The wheels published on GitHub Releases are built from this source.
+
+```bash
+cd sdk
+uv sync --all-packages
+uv run pytest
+uv run ai4science-hpc --help
+```
+
+Build the wheels:
+
+```bash
+cd sdk
+uv build --all-packages
+```
+
 ## Documentation
 
 This README is the researcher quickstart. [`SKILL.md`](SKILL.md) is the canonical agent entry point for installation, discovery, the first successful job, and command exit codes.
@@ -172,6 +199,12 @@ This README is the researcher quickstart. [`SKILL.md`](SKILL.md) is the canonica
 | [`references/software-recipes.md`](references/software-recipes.md) | Environment setup, VASP/POTCAR, ORCA, and scheduler requirements. |
 | [`references/troubleshooting.md`](references/troubleshooting.md) | Failure matrix, exit codes, and retry rules. |
 | [`examples/`](examples/) | Job-script template and adaptation notes. |
-| [`install.ps1`](install.ps1) | Per-user Windows client installer. |
+| [`install.ps1`](install.ps1) | uv installer for Windows. |
+| [`install.sh`](install.sh) | uv installer for Linux and macOS. |
+| [`sdk/`](sdk/) | Client SDK source and local development setup. |
 
-The Windows binary and bundled workflows are distributed through GitHub Releases, not committed to this repository.
+Client wheels and packaged workflows are distributed through GitHub Releases; their source lives in [`sdk/`](sdk/).
+
+## License
+
+[MIT](LICENSE)

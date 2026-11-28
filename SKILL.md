@@ -1,12 +1,13 @@
 ---
 name: ai4science-hpc
-description: Install and use the self-contained AI4Science HPC CLI on Windows to submit, monitor, cancel, and retrieve SCNet HPC jobs.
+description: Install and use the AI4Science HPC CLI on Windows, Linux, or macOS to submit, monitor, cancel, and retrieve SCNet HPC jobs.
 ---
 
 # AI4Science HPC
 
-The self-contained Windows x64 CLI submits jobs to SCNet through the AI4Science
-HPC API. The server holds the SCNet credentials; do not call SCNet directly.
+The CLI is installed with uv on Windows, Linux, and macOS. It submits jobs to
+SCNet through the AI4Science HPC API. The server holds the SCNet credentials;
+do not call SCNet directly.
 
 Use this skill when the user asks to run VASP, ORCA, xtb, or another catalog
 application on SCNet, inspect an existing job, or retrieve its results. Do not
@@ -14,23 +15,44 @@ use it for local-only calculations or software absent from `discover`.
 
 ## Install and verify (once)
 
-Download the latest release from
-`https://github.com/PKU-YuanGroup/AI4S-Infra/releases/latest`, extract it, and
-run from the extracted directory:
+### Windows x64
+
+Download `install.ps1` from the latest release and run it:
 
 ```powershell
+Invoke-WebRequest `
+  -Uri "https://github.com/PKU-YuanGroup/AI4S-Infra/releases/latest/download/install.ps1" `
+  -OutFile install.ps1
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
-The installer adds `ai4science-hpc` to the user `PATH`; the binary contains the
-bundled skills. Open a new terminal. Ask the user to store the website API key
-interactively, or pipe it without echoing it:
+The installer prepares uv and Python, then installs the CLI with the `esp` and
+`vasp` extras. Open a new terminal after installation.
+
+### Linux / macOS
+
+Download and run the installer:
+
+```bash
+curl -fsSLO https://github.com/PKU-YuanGroup/AI4S-Infra/releases/latest/download/install.sh
+bash install.sh
+```
+
+The installer prepares uv and Python, then installs the CLI with the `esp` and
+`vasp` extras. If `~/.local/bin` is not on `PATH`, add it or open a new
+terminal.
+
+Ask the user to store the website API key interactively, or pipe it without
+echoing it:
 
 ```powershell
 ai4science-hpc key set
 # or, without echoing:
 $key | ai4science-hpc key set
 ```
+
+The examples below use PowerShell line continuations. On Linux/macOS, use the
+same commands with `\` line breaks.
 
 Verify, in order:
 
@@ -95,6 +117,18 @@ ai4science-hpc --json submit `
 `references/job-lifecycle.md`. Do not pass `--glibc` or `--exclusive` unless
 the `software` response or the user explicitly requires them; `--software`
 handles catalog requirements.
+
+The equivalent Linux/macOS invocation is:
+
+```bash
+job_key="$(uuidgen)"
+ai4science-hpc --json submit \
+  --command "bash inputs/run.sh" \
+  --input ./run.sh \
+  --software vasp \
+  --nodes 1 --cpus 4 --wall-time 01:00:00 \
+  --cluster <cluster_id> --idempotency-key "$job_key"
+```
 
 4. Wait, then check the state and logs:
 

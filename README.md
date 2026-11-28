@@ -40,7 +40,7 @@ npx skills add PKU-YuanGroup/AI4S-Infra --skill ai4science-hpc
 
 | 🚀 1 句话接入 | 📦 开箱即用 | 🧪 真实科研工作流 | 🔁 全流程可恢复 |
 | :---: | :---: | :---: | :---: |
-| 把链接交给 Agent，自动安装、配置、验证 | 客户端内置 Python、Pillow、matplotlib、pymatgen | VASP、ORCA、xtb、分子 ESP 等场景已打通 | 幂等提交、断点续传、日志查看、结果下载 |
+| 把链接交给 Agent，自动安装、配置、验证 | 安装脚本自动准备 Python 与科学计算依赖 | VASP、ORCA、xtb、分子 ESP 等场景已打通 | 幂等提交、断点续传、日志查看、结果下载 |
 
 <p align="center">
   <img src="assets/hero-workflow.png" alt="从自然语言任务到远程高性能计算与科研结果的流程" width="100%">
@@ -103,7 +103,7 @@ ai4science-hpc skills run vasp-input-generator scripts/generate_vasp_inputs.py -
 4. 执行 `doctor` 和 `discover` 验证环境；
 5. 根据你的科研任务准备并提交作业。
 
-本地客户端由 Agent 从 GitHub Releases 下载，目标机器不需要单独安装 Python 或 `uv`。
+目标机器不需要预先安装 Python、pip 或 conda；安装脚本会准备 uv 和 Python，客户端从 GitHub Releases 的 wheel 安装。
 
 <p align="center">
   <img src="assets/apply.png" alt="Agent 自动完成 AI4S-Infra 客户端部署与验证" width="100%">
@@ -122,17 +122,27 @@ npx skills add PKU-YuanGroup/AI4S-Infra --skill ai4science-hpc
 
 这一步只添加 Agent 操作指南，不会安装计算客户端或配置账号。计算客户端需要按下面的步骤单独安装。
 
-### 安装 Windows 客户端
+### Windows / Linux / macOS
 
-从 [最新版本发布页](https://github.com/PKU-YuanGroup/AI4S-Infra/releases/latest) 下载 `ai4science-hpc-<version>-windows-x64.zip`，完整解压后，在解压目录打开 PowerShell：
+三个平台都使用相同的 uv + GitHub Release wheel 安装方式。
+
+Windows PowerShell：
 
 ```powershell
+Invoke-WebRequest -Uri "https://github.com/PKU-YuanGroup/AI4S-Infra/releases/latest/download/install.ps1" -OutFile install.ps1
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
-发布包内置 Python、Pillow、matplotlib 和 pymatgen，无需单独安装 Python 或 `uv`。安装器默认将程序复制到 `%LOCALAPPDATA%\Programs\ai4science-hpc`，并加入用户 `PATH`。使用 `-NoPath` 可跳过 PATH 修改，使用 `-InstallDir <path>` 可指定安装位置。
+Linux / macOS：
 
-安装完成后，请打开新的终端。
+```bash
+curl -fsSLO https://github.com/PKU-YuanGroup/AI4S-Infra/releases/latest/download/install.sh
+bash install.sh
+```
+
+安装脚本会自动准备 uv 和 Python，然后从 GitHub Release wheel 安装 `ai4science-hpc[esp,vasp]`。CLI 包本身不经过 PyPI；其 Python 依赖由 uv 从 PyPI 解析。uv 会管理 Python 环境，不需要手动安装 Python、pip 或 conda。
+
+安装完成后，`ai4science-hpc` 通常位于 `~/.local/bin`；如果终端找不到命令，请把该目录加入 `PATH`，或重新打开终端。
 
 ### 配置 API Key
 
@@ -161,6 +171,24 @@ ai4science-hpc --json discover
 
 随后，Agent 可以按照 [`SKILL.md`](SKILL.md) 检查资源、准备任务脚本、提交计算、监控状态并下载结果。
 
+## 源码与开发
+
+本地客户端 SDK 源码位于 [`sdk/`](sdk/)，本仓库包含客户端与共享模型，不包含服务端实现。发布到 GitHub Releases 的 wheel 由该源码构建。
+
+```bash
+cd sdk
+uv sync --all-packages
+uv run pytest
+uv run ai4science-hpc --help
+```
+
+构建 wheel：
+
+```bash
+cd sdk
+uv build --all-packages
+```
+
 ## 文档导航
 
 本 README 面向科研人员，是快速入门和使用说明。[`SKILL.md`](SKILL.md) 是 Agent 的主要操作入口，包含安装、资源发现、首次成功提交任务和命令退出码约定。
@@ -171,6 +199,12 @@ ai4science-hpc --json discover
 | [`references/software-recipes.md`](references/software-recipes.md) | 环境配置、VASP/POTCAR、ORCA 及调度要求。 |
 | [`references/troubleshooting.md`](references/troubleshooting.md) | 故障排查、退出码及重试规则。 |
 | [`examples/`](examples/) | 任务脚本模板及修改说明。 |
-| [`install.ps1`](install.ps1) | Windows 用户级客户端安装器。 |
+| [`install.ps1`](install.ps1) | Windows 的 uv 安装脚本。 |
+| [`install.sh`](install.sh) | Linux / macOS 的 uv 安装脚本。 |
+| [`sdk/`](sdk/) | 客户端 SDK 源码与本地开发说明。 |
 
-Windows 可执行程序和内置工作流通过 GitHub Releases 分发，不提交到本仓库。
+客户端 wheel 和打包后的内置工作流通过 GitHub Releases 分发；工作流源码位于 [`sdk/`](sdk/)。
+
+## 许可证
+
+[MIT](LICENSE)
