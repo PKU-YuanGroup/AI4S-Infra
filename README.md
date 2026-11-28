@@ -22,7 +22,7 @@
 | 🧪 科学计算 | 🎨 专业科学制图 | 📓 实验记录本 |
 | :---: | :---: | :---: |
 | **`ai4science-hpc`** | **`ai4science-figure`** | **`ai4science-eln`** |
-| **Available · 已可用** | **Coming soon · 即将推出** | **Coming soon · 即将推出** |
+| **已可用** | **Coming soon · 即将推出** | **Coming soon · 即将推出** |
 | 远程超算作业、软件发现、任务提交与结果回传 | 论文级科研图件、分子与材料可视化 | 记录方法、参数、执行过程与结果 |
 
 ### 一句话交给 Agent
@@ -40,21 +40,11 @@ npx skills add PKU-YuanGroup/AI4S-Infra --skill ai4science-hpc
 
 | 🚀 1 句话接入 | 📦 开箱即用 | 🧪 真实科研工作流 | 🔁 全流程可恢复 |
 | :---: | :---: | :---: | :---: |
-| 把链接交给 Agent，自动安装、配置、验证 | Windows 客户端内置 Python、Pillow、matplotlib、pymatgen | VASP、ORCA、xtb、分子 ESP 等场景已打通 | 幂等提交、断点续传、日志查看、结果下载 |
+| 把链接交给 Agent，自动安装、配置、验证 | 客户端内置 Python、Pillow、matplotlib、pymatgen | VASP、ORCA、xtb、分子 ESP 等场景已打通 | 幂等提交、断点续传、日志查看、结果下载 |
 
-> **自然语言任务 → Agent 选择 Skill → 远程超算执行 → 日志与结果回传 → 本地出图**
-
-### 30 秒上手
-
-| 步骤 | 做什么 |
-| :---: | --- |
-| **1** | 把上面的句子发给 Agent |
-| **2** | 按提示在本地终端设置 API Key |
-| **3** | 直接用自然语言描述科研任务 |
-
-Agent 会按照 Skill 中的操作指南完成资源发现、脚本准备、任务提交、状态监控和结果下载。
-
----
+<p align="center">
+  <img src="assets/hero-workflow.png" alt="从自然语言任务到远程高性能计算与科研结果的流程" width="100%">
+</p>
 
 ## 你可以让 Agent 做什么
 
@@ -64,7 +54,13 @@ Agent 会按照 Skill 中的操作指南完成资源发现、脚本准备、任�
 - **分子 ESP**：完成 ORCA → Multiwfn → VMD → 本地 PNG 的完整静电势出图流程。
 - **更多软件**：通过 `discover` 查看当前可用的计算中心、队列和软件。
 
+<p align="center">
+  <img src="assets/caculate.png" alt="Agent 完成 Fe 磁性计算并汇总结果" width="100%">
+</p>
+
 ## 内置科研工作流
+
+> 以下命令需先完成本地客户端安装；安装步骤见下方“快速开始”。
 
 | 工作流 | 提供的能力 |
 | --- | --- |
@@ -78,6 +74,13 @@ ai4science-hpc skills install --dest .ai4science/skills --force
 ```
 
 执行前让 Agent 阅读 `.ai4science/skills/` 下对应的 `SKILL.md`。`--force` 会覆盖已安装的工作流文件。
+
+也可以直接通过客户端运行内置脚本：
+
+```powershell
+ai4science-hpc skills run molecular-esp assets/postprocess_esp.py -- --input esp_iso.tga --output esp.png
+ai4science-hpc skills run vasp-input-generator scripts/generate_vasp_inputs.py -- input.cif --task relax --output-dir results/vasp-input
+```
 
 ## 为什么可靠
 
@@ -100,7 +103,11 @@ ai4science-hpc skills install --dest .ai4science/skills --force
 4. 执行 `doctor` 和 `discover` 验证环境；
 5. 根据你的科研任务准备并提交作业。
 
-Windows 客户端由 Agent 从 GitHub Releases 下载，目标机器不需要单独安装 Python 或 `uv`。
+本地客户端由 Agent 从 GitHub Releases 下载，目标机器不需要单独安装 Python 或 `uv`。
+
+<p align="center">
+  <img src="assets/apply.png" alt="Agent 自动完成 AI4S-Infra 客户端部署与验证" width="100%">
+</p>
 
 ### 方式二：手动添加 Skill
 
@@ -167,14 +174,3 @@ ai4science-hpc --json discover
 | [`install.ps1`](install.ps1) | Windows 用户级客户端安装器。 |
 
 Windows 可执行程序和内置工作流通过 GitHub Releases 分发，不提交到本仓库。
-
-## 当前限制
-
-- 当前计算客户端为 **Windows x64**，macOS 和 Linux 客户端尚未开放。
-- 使用前需要从 AI4Science 网站获取 API Key。
-- 实际可用的计算中心和软件以 `discover` 返回的实时目录为准；不同中心、不同队列的软件和资源可能不同。
-- `ai4science-figure` 和 `ai4science-eln` 仍在开发中，暂未开放安装。
-
-## 参与贡献
-
-欢迎贡献帮助科研人员通过 Agent 完成科学工作的内容：学科专用 Skill、可复现的计算流程、科学制图工作流、实验记录本集成及文档改进。可以通过 Issue 描述科研需求或提出工作流建议，也可以提交包含操作指南和示例的 Pull Request。

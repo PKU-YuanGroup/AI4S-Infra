@@ -40,21 +40,11 @@ npx skills add PKU-YuanGroup/AI4S-Infra --skill ai4science-hpc
 
 | 🚀 One-sentence setup | 📦 Ready to run | 🧪 Real workflows | 🔁 Recoverable jobs |
 | :---: | :---: | :---: | :---: |
-| Let your agent install, configure, and verify | The Windows client bundles Python, Pillow, matplotlib, and pymatgen | VASP, ORCA, xtb, and molecular ESP workflows are connected | Idempotent submission, resumable uploads, logs, and downloads |
+| Let your agent install, configure, and verify | The client bundles Python, Pillow, matplotlib, and pymatgen | VASP, ORCA, xtb, and molecular ESP workflows are connected | Idempotent submission, resumable uploads, logs, and downloads |
 
-> **Natural-language task → agent selects a skill → remote HPC execution → logs and results → local figures**
-
-### Start in 30 seconds
-
-| Step | What to do |
-| :---: | --- |
-| **1** | Send the sentence above to your agent |
-| **2** | Set the API key in your local terminal when prompted |
-| **3** | Describe your research task in natural language |
-
-The agent follows the skill to inspect resources, prepare scripts, submit jobs, monitor progress, and download results.
-
----
+<p align="center">
+  <img src="assets/hero-workflow.png" alt="From a natural-language task to remote HPC execution and scientific results" width="100%">
+</p>
 
 ## What you can ask your agent to do
 
@@ -64,7 +54,13 @@ The agent follows the skill to inspect resources, prepare scripts, submit jobs, 
 - **Molecular ESP**: run the complete ORCA → Multiwfn → VMD → local PNG workflow.
 - **More software**: use `discover` to inspect the available centers, queues, and software.
 
+<p align="center">
+  <img src="assets/caculate.png" alt="Agent completes an Fe magnetic calculation and summarizes the results" width="100%">
+</p>
+
 ## Bundled scientific workflows
+
+> These commands require the local client to be installed first; see Quick start below.
 
 | Workflow | What it provides |
 | --- | --- |
@@ -78,6 +74,13 @@ ai4science-hpc skills install --dest .ai4science/skills --force
 ```
 
 Ask the agent to read the corresponding `SKILL.md` under `.ai4science/skills/` before running a workflow. `--force` overwrites existing workflow files.
+
+You can also run the bundled scripts through the client:
+
+```powershell
+ai4science-hpc skills run molecular-esp assets/postprocess_esp.py -- --input esp_iso.tga --output esp.png
+ai4science-hpc skills run vasp-input-generator scripts/generate_vasp_inputs.py -- input.cif --task relax --output-dir results/vasp-input
+```
 
 ## Why it is reliable
 
@@ -100,7 +103,11 @@ Send the sentence above to Codex, Claude Code, or another skill-compatible agent
 4. Run `doctor` and `discover` to verify the environment;
 5. Prepare and submit jobs for your research task.
 
-The Windows client is downloaded from GitHub Releases. The target machine does not need a separate Python or `uv` installation.
+The local client is downloaded from GitHub Releases. The target machine does not need a separate Python or `uv` installation.
+
+<p align="center">
+  <img src="assets/apply.png" alt="Agent automatically installs and verifies the AI4S-Infra client" width="100%">
+</p>
 
 ### Option 2: Add the skill manually
 
@@ -168,14 +175,3 @@ This README is the researcher quickstart. [`SKILL.md`](SKILL.md) is the canonica
 | [`install.ps1`](install.ps1) | Per-user Windows client installer. |
 
 The Windows binary and bundled workflows are distributed through GitHub Releases, not committed to this repository.
-
-## Current limitations
-
-- The computing client currently supports **Windows x64**; macOS and Linux clients are not available yet.
-- An AI4Science API key is required.
-- Available centers and software depend on the live catalog returned by `discover`; different centers and queues may expose different resources.
-- `ai4science-figure` and `ai4science-eln` are still in development and are not installable yet.
-
-## Contribute
-
-Contributions that help researchers use agents for scientific work are welcome: domain-specific skills, reproducible computing recipes, scientific visualization workflows, experiment notebook integrations, and documentation improvements. Open an issue to describe a research use case or propose a workflow, or submit a pull request with instructions and examples.
