@@ -32,6 +32,10 @@
 >
 > “Install the ai4science-hpc skill and local client from https://github.com/PKU-YuanGroup/AI4S-Infra/, follow SKILL.md to set it up, guide me through setting my API key in the local terminal, and then use it to help me run scientific computing tasks.”
 
+<p align="center">
+  <img src="assets/apply.png" alt="Agent automatically installs and verifies the AI4S-Infra client" width="100%">
+</p>
+
 Or add the skill from the command line:
 
 ```sh
@@ -42,9 +46,6 @@ npx skills add PKU-YuanGroup/AI4S-Infra --skill ai4science-hpc
 | :---: | :---: | :---: | :---: |
 | Let your agent install, configure, and verify | The installer prepares Python and scientific dependencies | VASP, ORCA, xtb, and molecular ESP workflows are connected | Idempotent submission, resumable uploads, logs, and downloads |
 
-<p align="center">
-  <img src="assets/hero-workflow.png" alt="From a natural-language task to remote HPC execution and scientific results" width="100%">
-</p>
 
 ## What you can ask your agent to do
 
@@ -105,9 +106,6 @@ Send the sentence above to Codex, Claude Code, or another skill-compatible agent
 
 The target machine does not need Python, pip, or conda preinstalled; the installer prepares uv and Python, then installs the client from GitHub release wheels.
 
-<p align="center">
-  <img src="assets/apply.png" alt="Agent automatically installs and verifies the AI4S-Infra client" width="100%">
-</p>
 
 ### Option 2: Add the skill manually
 

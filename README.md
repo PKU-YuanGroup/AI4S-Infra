@@ -2,7 +2,7 @@
 
 # AI4S-Infra
 
-### 把科研计算、科学制图与实验记录，交给你的 Agent
+### 把科学计算、科学制图与实验记录，交给你的 Agent
 
 **一句话接入 · 自然语言驱动 · 结果回传本地**
 
@@ -32,6 +32,10 @@
 >
 > 「请从 https://github.com/PKU-YuanGroup/AI4S-Infra/ 安装 ai4science-hpc Skill 和本地客户端，按照 SKILL.md 完成配置，引导我设置 API Key，然后帮我执行科研计算任务。」
 
+<p align="center">
+  <img src="assets/apply.png" alt="Agent 自动完成 AI4S-Infra 客户端部署与验证" width="100%">
+</p>
+
 也可以从命令行添加 Skill：
 
 ```sh
@@ -42,9 +46,6 @@ npx skills add PKU-YuanGroup/AI4S-Infra --skill ai4science-hpc
 | :---: | :---: | :---: | :---: |
 | 把链接交给 Agent，自动安装、配置、验证 | 安装脚本自动准备 Python 与科学计算依赖 | VASP、ORCA、xtb、分子 ESP 等场景已打通 | 幂等提交、断点续传、日志查看、结果下载 |
 
-<p align="center">
-  <img src="assets/hero-workflow.png" alt="从自然语言任务到远程高性能计算与科研结果的流程" width="100%">
-</p>
 
 ## 你可以让 Agent 做什么
 
@@ -105,9 +106,6 @@ ai4science-hpc skills run vasp-input-generator scripts/generate_vasp_inputs.py -
 
 目标机器不需要预先安装 Python、pip 或 conda；安装脚本会准备 uv 和 Python，客户端从 GitHub Releases 的 wheel 安装。
 
-<p align="center">
-  <img src="assets/apply.png" alt="Agent 自动完成 AI4S-Infra 客户端部署与验证" width="100%">
-</p>
 
 ### 方式二：手动添加 Skill
 
