@@ -8,7 +8,7 @@
 
 ![HPC](https://img.shields.io/badge/ai4science--hpc-Available-2ea44f?style=flat-square)
 ![Agent](https://img.shields.io/badge/Codex%20%7C%20Claude%20Code-Agent--Ready-7c3aed?style=flat-square)
-![Figure](https://img.shields.io/badge/ai4science--figure-Coming%20Soon-orange?style=flat-square)
+[![Figure](https://img.shields.io/badge/ai4science--figure-Available-2ea44f?style=flat-square)](https://github.com/PKU-YuanGroup/AI4S-Figure)
 ![ELN](https://img.shields.io/badge/ai4science--eln-Coming%20Soon-orange?style=flat-square)
 
 **北京大学—元空AI联合实验室**
@@ -21,8 +21,8 @@
 
 | 🧪 科学计算 | 🎨 专业科学制图 | 📓 实验记录本 |
 | :---: | :---: | :---: |
-| **`ai4science-hpc`** | **`ai4science-figure`** | **`ai4science-eln`** |
-| **已可用** | **Coming soon · 即将推出** | **Coming soon · 即将推出** |
+| **`ai4science-hpc`** | **[`ai4science-figure`](https://github.com/PKU-YuanGroup/AI4S-Figure)** | **`ai4science-eln`** |
+| **已可用** | **[已可用 · 点击查看](https://github.com/PKU-YuanGroup/AI4S-Figure)** | **Coming soon · 即将推出** |
 | 远程超算作业、软件发现、任务提交与结果回传 | 论文级科研图件、分子与材料可视化 | 记录方法、参数、执行过程与结果 |
 
 ### 一句话交给 Agent

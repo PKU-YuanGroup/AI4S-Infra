@@ -8,7 +8,7 @@
 
 ![HPC](https://img.shields.io/badge/ai4science--hpc-Available-2ea44f?style=flat-square)
 ![Agent](https://img.shields.io/badge/Codex%20%7C%20Claude%20Code-Agent--Ready-7c3aed?style=flat-square)
-![Figure](https://img.shields.io/badge/ai4science--figure-Coming%20Soon-orange?style=flat-square)
+[![Figure](https://img.shields.io/badge/ai4science--figure-Available-2ea44f?style=flat-square)](https://github.com/PKU-YuanGroup/AI4S-Figure)
 ![ELN](https://img.shields.io/badge/ai4science--eln-Coming%20Soon-orange?style=flat-square)
 
 **Peking University–YuanKong Intelligence AI Joint Research Laboratory**
@@ -21,8 +21,8 @@
 
 | 🧪 Scientific computing | 🎨 Scientific visualization | 📓 Experiment notebook |
 | :---: | :---: | :---: |
-| **`ai4science-hpc`** | **`ai4science-figure`** | **`ai4science-eln`** |
-| **Available** | **Coming soon** | **Coming soon** |
+| **`ai4science-hpc`** | **[`ai4science-figure`](https://github.com/PKU-YuanGroup/AI4S-Figure)** | **`ai4science-eln`** |
+| **Available** | **[Available · View repository](https://github.com/PKU-YuanGroup/AI4S-Figure)** | **Coming soon** |
 | Remote HPC jobs, software discovery, submission, and result retrieval | Publication-ready figures, molecular and materials visualization | Methods, parameters, execution history, and results |
 
 ### Hand it to your agent
