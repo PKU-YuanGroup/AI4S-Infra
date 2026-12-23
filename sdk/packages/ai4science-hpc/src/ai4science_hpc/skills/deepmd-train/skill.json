@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "name": "deepmd-train",
+  "slug": "deepmd-train",
+  "description": "Use when DeePMD-kit is requested for 势函数训练（按轨迹拆分数据并联合拟合能量和力）。",
+  "runtime_mode": "instruction",
+  "requires": [],
+  "python_dependencies": {},
+  "software": "DeePMD-kit",
+  "category": "molecular_design",
+  "source": {
+    "repository": "internal",
+    "path": "hpc-software-skills/按软件分类计算skill/DeePMD-kit/deepmd-train"
+  }
+}

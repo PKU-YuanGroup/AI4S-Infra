@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "name": "packmol-layer",
+  "slug": "packmol-layer",
+  "description": "Use when Packmol is requested for 固液界面（分层限制溶剂范围并固定基底）。",
+  "runtime_mode": "instruction",
+  "requires": [],
+  "python_dependencies": {},
+  "software": "Packmol",
+  "category": "molecular_design",
+  "source": {
+    "repository": "internal",
+    "path": "hpc-software-skills/按软件分类计算skill/Packmol/packmol-layer"
+  }
+}

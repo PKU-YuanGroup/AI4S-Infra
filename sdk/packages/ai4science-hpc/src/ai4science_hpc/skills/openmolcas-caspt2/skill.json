@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "name": "openmolcas-caspt2",
+  "slug": "openmolcas-caspt2",
+  "description": "Use when OpenMolcas is requested for 二阶多参考微扰（从已收敛活性空间求动态相关修正）。",
+  "runtime_mode": "instruction",
+  "requires": [],
+  "python_dependencies": {},
+  "software": "OpenMolcas",
+  "category": "molecular_design",
+  "source": {
+    "repository": "internal",
+    "path": "hpc-software-skills/按软件分类计算skill/OpenMolcas/openmolcas-caspt2"
+  }
+}

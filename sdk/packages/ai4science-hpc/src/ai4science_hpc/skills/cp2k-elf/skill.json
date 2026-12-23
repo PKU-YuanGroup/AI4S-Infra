@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "name": "cp2k-elf",
+  "slug": "cp2k-elf",
+  "description": "Use when CP2K is requested for 电子局域函数（导出局域函数网格并绘制键区切片）。",
+  "runtime_mode": "instruction",
+  "requires": [],
+  "python_dependencies": {},
+  "software": "CP2K",
+  "category": "molecular_design",
+  "source": {
+    "repository": "internal",
+    "path": "hpc-software-skills/按软件分类计算skill/CP2K/cp2k-elf"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "name": "ovito-movie",
+  "slug": "ovito-movie",
+  "description": "Use when OVITO is requested for 轨迹动画（按时间顺序导入帧并固定相机导出序列）。",
+  "runtime_mode": "instruction",
+  "requires": [],
+  "python_dependencies": {},
+  "software": "OVITO",
+  "category": "molecular_design",
+  "source": {
+    "repository": "internal",
+    "path": "hpc-software-skills/按软件分类计算skill/OVITO/ovito-movie"
+  }
+}

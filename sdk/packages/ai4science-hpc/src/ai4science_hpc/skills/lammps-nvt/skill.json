@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "name": "lammps-nvt",
+  "slug": "lammps-nvt",
+  "description": "Use when LAMMPS is requested for 恒体积平衡（按组设置温控并记录温度与势能）。",
+  "runtime_mode": "instruction",
+  "requires": [],
+  "python_dependencies": {},
+  "software": "LAMMPS",
+  "category": "molecular_design",
+  "source": {
+    "repository": "internal",
+    "path": "hpc-software-skills/按软件分类计算skill/LAMMPS/lammps-nvt"
+  }
+}

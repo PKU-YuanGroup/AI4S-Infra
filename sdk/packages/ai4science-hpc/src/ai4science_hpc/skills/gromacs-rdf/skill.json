@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "name": "gromacs-rdf",
+  "slug": "gromacs-rdf",
+  "description": "Use when GROMACS is requested for 径向分布函数（选中心与邻居组并按壳体积归一化）。",
+  "runtime_mode": "instruction",
+  "requires": [],
+  "python_dependencies": {},
+  "software": "GROMACS",
+  "category": "molecular_design",
+  "source": {
+    "repository": "internal",
+    "path": "hpc-software-skills/按软件分类计算skill/GROMACS/gromacs-rdf"
+  }
+}

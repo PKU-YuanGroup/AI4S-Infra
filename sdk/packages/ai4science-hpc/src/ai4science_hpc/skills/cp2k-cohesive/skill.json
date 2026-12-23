@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "name": "cp2k-cohesive",
+  "slug": "cp2k-cohesive",
+  "description": "Use when CP2K is requested for 内聚能（比较自旋极化孤立原子与固体每原子能）。",
+  "runtime_mode": "instruction",
+  "requires": [],
+  "python_dependencies": {},
+  "software": "CP2K",
+  "category": "molecular_design",
+  "source": {
+    "repository": "internal",
+    "path": "hpc-software-skills/按软件分类计算skill/CP2K/cp2k-cohesive"
+  }
+}

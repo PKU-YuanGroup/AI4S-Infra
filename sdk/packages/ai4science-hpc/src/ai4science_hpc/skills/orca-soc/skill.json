@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "name": "orca-soc",
+  "slug": "orca-soc",
+  "description": "Use when ORCA is requested for 自旋轨道耦合（构造不同多重度态间耦合并对角化）。",
+  "runtime_mode": "instruction",
+  "requires": [],
+  "python_dependencies": {},
+  "software": "ORCA",
+  "category": "molecular_design",
+  "source": {
+    "repository": "internal",
+    "path": "hpc-software-skills/按软件分类计算skill/ORCA/orca-soc"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "name": "xtb-scan",
+  "slug": "xtb-scan",
+  "description": "Use when xTB is requested for 弛豫势能扫描（指定键角或距离并逐点放松其余自由度）。",
+  "runtime_mode": "instruction",
+  "requires": [],
+  "python_dependencies": {},
+  "software": "xTB",
+  "category": "molecular_design",
+  "source": {
+    "repository": "internal",
+    "path": "hpc-software-skills/按软件分类计算skill/xTB/xtb-scan"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "name": "gaussian-pka",
+  "slug": "gaussian-pka",
+  "description": "Use when Gaussian 16 is requested for 酸解离常数（枚举质子化微态并计算参照酸交换自由能）。",
+  "runtime_mode": "instruction",
+  "requires": [],
+  "python_dependencies": {},
+  "software": "Gaussian 16",
+  "category": "molecular_design",
+  "source": {
+    "repository": "internal",
+    "path": "hpc-software-skills/按软件分类计算skill/Gaussian 16/gaussian-pka"
+  }
+}

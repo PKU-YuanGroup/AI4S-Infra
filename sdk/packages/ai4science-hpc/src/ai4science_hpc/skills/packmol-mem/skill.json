@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "name": "packmol-mem",
+  "slug": "packmol-mem",
+  "description": "Use when Packmol is requested for 膜与双层结构（按头尾原子范围约束上下叶取向）。",
+  "runtime_mode": "instruction",
+  "requires": [],
+  "python_dependencies": {},
+  "software": "Packmol",
+  "category": "molecular_design",
+  "source": {
+    "repository": "internal",
+    "path": "hpc-software-skills/按软件分类计算skill/Packmol/packmol-mem"
+  }
+}

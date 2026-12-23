@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "name": "xtb-md",
+  "slug": "xtb-md",
+  "description": "Use when xTB is requested for 分子动力学（从平衡构型积分轨迹并分块统计温度和能量）。",
+  "runtime_mode": "instruction",
+  "requires": [],
+  "python_dependencies": {},
+  "software": "xTB",
+  "category": "molecular_design",
+  "source": {
+    "repository": "internal",
+    "path": "hpc-software-skills/按软件分类计算skill/xTB/xtb-md"
+  }
+}

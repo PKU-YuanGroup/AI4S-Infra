@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "name": "packmol-water",
+  "slug": "packmol-water",
+  "description": "Use when Packmol is requested for 溶剂盒构建（按密度和体积求分子数后在盒中填充）。",
+  "runtime_mode": "instruction",
+  "requires": [],
+  "python_dependencies": {},
+  "software": "Packmol",
+  "category": "molecular_design",
+  "source": {
+    "repository": "internal",
+    "path": "hpc-software-skills/按软件分类计算skill/Packmol/packmol-water"
+  }
+}

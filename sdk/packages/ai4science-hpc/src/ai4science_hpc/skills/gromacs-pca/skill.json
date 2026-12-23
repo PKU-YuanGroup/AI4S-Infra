@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "name": "gromacs-pca",
+  "slug": "gromacs-pca",
+  "description": "Use when GROMACS is requested for 轨迹主成分分析（对齐轨迹后对坐标协方差矩阵对角化）。",
+  "runtime_mode": "instruction",
+  "requires": [],
+  "python_dependencies": {},
+  "software": "GROMACS",
+  "category": "molecular_design",
+  "source": {
+    "repository": "internal",
+    "path": "hpc-software-skills/按软件分类计算skill/GROMACS/gromacs-pca"
+  }
+}

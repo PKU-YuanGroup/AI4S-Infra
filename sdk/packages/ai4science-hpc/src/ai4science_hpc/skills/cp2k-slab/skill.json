@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "name": "cp2k-slab",
+  "slug": "cp2k-slab",
+  "description": "Use when CP2K is requested for 表面弛豫（固定深层原子并放松表面层）。",
+  "runtime_mode": "instruction",
+  "requires": [],
+  "python_dependencies": {},
+  "software": "CP2K",
+  "category": "molecular_design",
+  "source": {
+    "repository": "internal",
+    "path": "hpc-software-skills/按软件分类计算skill/CP2K/cp2k-slab"
+  }
+}

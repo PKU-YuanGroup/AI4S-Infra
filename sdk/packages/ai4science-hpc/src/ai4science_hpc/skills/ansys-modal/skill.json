@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "name": "ansys-modal",
+  "slug": "ansys-modal",
+  "description": "Use when ANSYS is requested for 模态分析（组装质量刚度矩阵并提取振型）。",
+  "runtime_mode": "instruction",
+  "requires": [],
+  "python_dependencies": {},
+  "software": "ANSYS",
+  "category": "general",
+  "source": {
+    "repository": "internal",
+    "path": "hpc-software-skills/按软件分类计算skill/ANSYS/ansys-modal"
+  }
+}

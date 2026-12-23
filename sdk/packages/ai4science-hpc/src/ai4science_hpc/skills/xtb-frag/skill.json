@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "name": "xtb-frag",
+  "slug": "xtb-frag",
+  "description": "Use when xTB is requested for 碎片化筛选（枚举合理断键及产物电荷后分别弛豫）。",
+  "runtime_mode": "instruction",
+  "requires": [],
+  "python_dependencies": {},
+  "software": "xTB",
+  "category": "molecular_design",
+  "source": {
+    "repository": "internal",
+    "path": "hpc-software-skills/按软件分类计算skill/xTB/xtb-frag"
+  }
+}

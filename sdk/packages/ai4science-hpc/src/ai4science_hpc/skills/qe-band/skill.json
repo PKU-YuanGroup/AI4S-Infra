@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "name": "qe-band",
+  "slug": "qe-band",
+  "description": "Use when Quantum ESPRESSO is requested for 能带结构（用均匀网格收敛基态后计算高对称路径本征值）。",
+  "runtime_mode": "instruction",
+  "requires": [],
+  "python_dependencies": {},
+  "software": "Quantum ESPRESSO",
+  "category": "molecular_design",
+  "source": {
+    "repository": "internal",
+    "path": "hpc-software-skills/按软件分类计算skill/Quantum ESPRESSO/qe-band"
+  }
+}

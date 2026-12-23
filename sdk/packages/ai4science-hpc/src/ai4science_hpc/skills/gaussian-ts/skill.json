@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "name": "gaussian-ts",
+  "slug": "gaussian-ts",
+  "description": "Use when Gaussian 16 is requested for 过渡态搜索（从扫描峰启动一阶鞍点优化并做频率和双向IRC）。",
+  "runtime_mode": "instruction",
+  "requires": [],
+  "python_dependencies": {},
+  "software": "Gaussian 16",
+  "category": "molecular_design",
+  "source": {
+    "repository": "internal",
+    "path": "hpc-software-skills/按软件分类计算skill/Gaussian 16/gaussian-ts"
+  }
+}

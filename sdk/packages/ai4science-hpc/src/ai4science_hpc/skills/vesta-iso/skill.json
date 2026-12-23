@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "name": "vesta-iso",
+  "slug": "vesta-iso",
+  "description": "Use when VESTA is requested for 三维等值面（读取标量网格并选择有物理意义的等值面）。",
+  "runtime_mode": "instruction",
+  "requires": [],
+  "python_dependencies": {},
+  "software": "VESTA",
+  "category": "molecular_design",
+  "source": {
+    "repository": "internal",
+    "path": "hpc-software-skills/按软件分类计算skill/VESTA/vesta-iso"
+  }
+}

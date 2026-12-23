@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "name": "gaussian-ir",
+  "slug": "gaussian-ir",
+  "description": "Use when Gaussian 16 is requested for 红外光谱（按振动频率和偶极导数强度展宽）。",
+  "runtime_mode": "instruction",
+  "requires": [],
+  "python_dependencies": {},
+  "software": "Gaussian 16",
+  "category": "molecular_design",
+  "source": {
+    "repository": "internal",
+    "path": "hpc-software-skills/按软件分类计算skill/Gaussian 16/gaussian-ir"
+  }
+}

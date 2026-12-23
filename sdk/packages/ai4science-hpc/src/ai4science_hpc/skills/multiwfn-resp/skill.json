@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "name": "multiwfn-resp",
+  "slug": "multiwfn-resp",
+  "description": "Use when Multiwfn is requested for 静电势拟合电荷（设置分子外采样点和等价原子约束后拟合）。",
+  "runtime_mode": "instruction",
+  "requires": [],
+  "python_dependencies": {},
+  "software": "Multiwfn",
+  "category": "molecular_design",
+  "source": {
+    "repository": "internal",
+    "path": "hpc-software-skills/按软件分类计算skill/Multiwfn/multiwfn-resp"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "name": "deepmd-test",
+  "slug": "deepmd-test",
+  "description": "Use when DeePMD-kit is requested for 势函数测试（在未见结构上计算能量与力残差）。",
+  "runtime_mode": "instruction",
+  "requires": [],
+  "python_dependencies": {},
+  "software": "DeePMD-kit",
+  "category": "molecular_design",
+  "source": {
+    "repository": "internal",
+    "path": "hpc-software-skills/按软件分类计算skill/DeePMD-kit/deepmd-test"
+  }
+}

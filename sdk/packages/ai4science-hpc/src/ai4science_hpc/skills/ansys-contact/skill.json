@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "name": "ansys-contact",
+  "slug": "ansys-contact",
+  "description": "Use when ANSYS is requested for 非线性接触（定义接触面摩擦及加载增量）。",
+  "runtime_mode": "instruction",
+  "requires": [],
+  "python_dependencies": {},
+  "software": "ANSYS",
+  "category": "general",
+  "source": {
+    "repository": "internal",
+    "path": "hpc-software-skills/按软件分类计算skill/ANSYS/ansys-contact"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "name": "multiwfn-mo",
+  "slug": "multiwfn-mo",
+  "description": "Use when Multiwfn is requested for 前线分子轨道（读取已有波函数的轨道占据和能量，按自旋识别前线轨道并导出振幅网格）。",
+  "runtime_mode": "instruction",
+  "requires": [],
+  "python_dependencies": {},
+  "software": "Multiwfn",
+  "category": "molecular_design",
+  "source": {
+    "repository": "internal",
+    "path": "hpc-software-skills/按软件分类计算skill/Multiwfn/multiwfn-mo"
+  }
+}

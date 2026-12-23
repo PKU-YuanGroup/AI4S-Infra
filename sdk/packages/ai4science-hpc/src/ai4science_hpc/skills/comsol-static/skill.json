@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "name": "comsol-static",
+  "slug": "comsol-static",
+  "description": "Use when COMSOL is requested for 静力结构分析（约束刚体自由度并分步施加载荷）。",
+  "runtime_mode": "instruction",
+  "requires": [],
+  "python_dependencies": {},
+  "software": "COMSOL",
+  "category": "general",
+  "source": {
+    "repository": "internal",
+    "path": "hpc-software-skills/按软件分类计算skill/COMSOL/comsol-static"
+  }
+}

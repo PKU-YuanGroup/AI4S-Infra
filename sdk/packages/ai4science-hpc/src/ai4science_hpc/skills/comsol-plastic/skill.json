@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "name": "comsol-plastic",
+  "slug": "comsol-plastic",
+  "description": "Use when COMSOL is requested for 弹塑性分析（输入真实应力塑性应变曲线后加载卸载）。",
+  "runtime_mode": "instruction",
+  "requires": [],
+  "python_dependencies": {},
+  "software": "COMSOL",
+  "category": "general",
+  "source": {
+    "repository": "internal",
+    "path": "hpc-software-skills/按软件分类计算skill/COMSOL/comsol-plastic"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "name": "xtb-bond",
+  "slug": "xtb-bond",
+  "description": "Use when xTB is requested for 键级分析（按原子对读取键级并比较反应前后变化）。",
+  "runtime_mode": "instruction",
+  "requires": [],
+  "python_dependencies": {},
+  "software": "xTB",
+  "category": "molecular_design",
+  "source": {
+    "repository": "internal",
+    "path": "hpc-software-skills/按软件分类计算skill/xTB/xtb-bond"
+  }
+}

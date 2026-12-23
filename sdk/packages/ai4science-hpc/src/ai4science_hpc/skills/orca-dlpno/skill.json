@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "name": "orca-dlpno",
+  "slug": "orca-dlpno",
+  "description": "Use when ORCA is requested for 局域相关能（比较局域截断精度对关联能差的影响）。",
+  "runtime_mode": "instruction",
+  "requires": [],
+  "python_dependencies": {},
+  "software": "ORCA",
+  "category": "molecular_design",
+  "source": {
+    "repository": "internal",
+    "path": "hpc-software-skills/按软件分类计算skill/ORCA/orca-dlpno"
+  }
+}

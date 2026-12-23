@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "name": "comsol-joule",
+  "slug": "comsol-joule",
+  "description": "Use when COMSOL is requested for 焦耳热耦合（将导电损耗传入热场并迭代温度相关电导率）。",
+  "runtime_mode": "instruction",
+  "requires": [],
+  "python_dependencies": {},
+  "software": "COMSOL",
+  "category": "general",
+  "source": {
+    "repository": "internal",
+    "path": "hpc-software-skills/按软件分类计算skill/COMSOL/comsol-joule"
+  }
+}

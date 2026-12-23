@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "name": "ovito-unwrap",
+  "slug": "ovito-unwrap",
+  "description": "Use when OVITO is requested for 周期轨迹展开（按粒子编号恢复跨盒位移）。",
+  "runtime_mode": "instruction",
+  "requires": [],
+  "python_dependencies": {},
+  "software": "OVITO",
+  "category": "molecular_design",
+  "source": {
+    "repository": "internal",
+    "path": "hpc-software-skills/按软件分类计算skill/OVITO/ovito-unwrap"
+  }
+}

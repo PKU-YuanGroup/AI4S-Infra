@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "name": "cp2k-eos",
+  "slug": "cp2k-eos",
+  "description": "Use when CP2K is requested for 状态方程（逐体积放松内部坐标并拟合能量曲线）。",
+  "runtime_mode": "instruction",
+  "requires": [],
+  "python_dependencies": {},
+  "software": "CP2K",
+  "category": "molecular_design",
+  "source": {
+    "repository": "internal",
+    "path": "hpc-software-skills/按软件分类计算skill/CP2K/cp2k-eos"
+  }
+}

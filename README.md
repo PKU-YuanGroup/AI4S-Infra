@@ -74,6 +74,8 @@ npx skills add PKU-YuanGroup/AI4S-Infra --skill ai4science-hpc
 ai4science-hpc skills install --dest .ai4science/skills --force
 ```
 
+除上述工作流外，`skills install` 还会安装 318 个按软件分类的计算技能，覆盖 Abaqus、ANSYS、COMSOL、CP2K、DeePMD-kit、GROMACS、Gaussian 16、LAMMPS、Multiwfn、ORCA、OVITO、OpenMolcas、Packmol、Quantum ESPRESSO、VASP、VESTA、VMD、xTB，位于 `.ai4science/skills/<skill>/SKILL.md`。可用 `ai4science-hpc --json skills list` 查看完整列表。
+
 执行前让 Agent 阅读 `.ai4science/skills/` 下对应的 `SKILL.md`。`--force` 会覆盖已安装的工作流文件。
 
 也可以直接通过客户端运行内置脚本：

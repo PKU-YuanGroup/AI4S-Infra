@@ -23,7 +23,7 @@ members = [
 
 [[package]]
 name = "ai4science-hpc"
-version = "0.1.0"
+version = "0.2.0"
 source = { editable = "packages/ai4science-hpc" }
 dependencies = [
     { name = "ai4science-hpc-common" },
@@ -61,7 +61,7 @@ provides-extras = ["esp", "vasp"]
 
 [[package]]
 name = "ai4science-hpc-common"
-version = "0.1.0"
+version = "0.2.0"
 source = { editable = "packages/ai4science-hpc-common" }
 dependencies = [
     { name = "pydantic" },

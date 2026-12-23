@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "name": "lammps-heat",
+  "slug": "lammps-heat",
+  "description": "Use when LAMMPS is requested for 热导率（计算热流相关积分或施加稳态热通量）。",
+  "runtime_mode": "instruction",
+  "requires": [],
+  "python_dependencies": {},
+  "software": "LAMMPS",
+  "category": "molecular_design",
+  "source": {
+    "repository": "internal",
+    "path": "hpc-software-skills/按软件分类计算skill/LAMMPS/lammps-heat"
+  }
+}

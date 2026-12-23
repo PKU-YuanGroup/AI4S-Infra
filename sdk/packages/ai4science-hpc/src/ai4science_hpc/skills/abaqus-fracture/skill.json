@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "name": "abaqus-fracture",
+  "slug": "abaqus-fracture",
+  "description": "Use when Abaqus is requested for 断裂力学（设置裂纹前缘与局部加密并求J积分）。",
+  "runtime_mode": "instruction",
+  "requires": [],
+  "python_dependencies": {},
+  "software": "Abaqus",
+  "category": "general",
+  "source": {
+    "repository": "internal",
+    "path": "hpc-software-skills/按软件分类计算skill/Abaqus/abaqus-fracture"
+  }
+}

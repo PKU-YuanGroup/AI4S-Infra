@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "name": "openmolcas-ci",
+  "slug": "openmolcas-ci",
+  "description": "Use when OpenMolcas is requested for 锥形交叉搜索（同步优化两态能差与平均能）。",
+  "runtime_mode": "instruction",
+  "requires": [],
+  "python_dependencies": {},
+  "software": "OpenMolcas",
+  "category": "molecular_design",
+  "source": {
+    "repository": "internal",
+    "path": "hpc-software-skills/按软件分类计算skill/OpenMolcas/openmolcas-ci"
+  }
+}

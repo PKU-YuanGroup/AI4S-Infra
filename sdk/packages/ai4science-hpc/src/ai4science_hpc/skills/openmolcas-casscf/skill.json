@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "name": "openmolcas-casscf",
+  "slug": "openmolcas-casscf",
+  "description": "Use when OpenMolcas is requested for 多组态自洽场（按前线轨道选择活性空间并优化多根）。",
+  "runtime_mode": "instruction",
+  "requires": [],
+  "python_dependencies": {},
+  "software": "OpenMolcas",
+  "category": "molecular_design",
+  "source": {
+    "repository": "internal",
+    "path": "hpc-software-skills/按软件分类计算skill/OpenMolcas/openmolcas-casscf"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "name": "ovito-cell",
+  "slug": "ovito-cell",
+  "description": "Use when OVITO is requested for 晶胞与超胞显示（按晶格向量扩展显示边界）。",
+  "runtime_mode": "instruction",
+  "requires": [],
+  "python_dependencies": {},
+  "software": "OVITO",
+  "category": "molecular_design",
+  "source": {
+    "repository": "internal",
+    "path": "hpc-software-skills/按软件分类计算skill/OVITO/ovito-cell"
+  }
+}

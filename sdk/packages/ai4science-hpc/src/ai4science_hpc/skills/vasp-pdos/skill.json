@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "name": "vasp-pdos",
+  "slug": "vasp-pdos",
+  "description": "Use when VASP is requested for 分波态密度（依元素和轨道投影并按自旋分组）。",
+  "runtime_mode": "instruction",
+  "requires": [],
+  "python_dependencies": {},
+  "software": "VASP",
+  "category": "molecular_design",
+  "source": {
+    "repository": "internal",
+    "path": "hpc-software-skills/按软件分类计算skill/VASP/vasp-pdos"
+  }
+}

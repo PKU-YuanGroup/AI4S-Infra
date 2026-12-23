@@ -74,6 +74,8 @@ Install the workflow files:
 ai4science-hpc skills install --dest .ai4science/skills --force
 ```
 
+`skills install` also installs 318 software-specific calculation skills covering Abaqus, ANSYS, COMSOL, CP2K, DeePMD-kit, GROMACS, Gaussian 16, LAMMPS, Multiwfn, ORCA, OVITO, OpenMolcas, Packmol, Quantum ESPRESSO, VASP, VESTA, VMD, and xTB, stored under `.ai4science/skills/<skill>/SKILL.md`. Use `ai4science-hpc --json skills list` to list all bundled skills.
+
 Ask the agent to read the corresponding `SKILL.md` under `.ai4science/skills/` before running a workflow. `--force` overwrites existing workflow files.
 
 You can also run the bundled scripts through the client:

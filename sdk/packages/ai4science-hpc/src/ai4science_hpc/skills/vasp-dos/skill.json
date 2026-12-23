@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "name": "vasp-dos",
+  "slug": "vasp-dos",
+  "description": "Use when VASP is requested for 总态密度（用致密均匀网格求谱并对齐费米能）。",
+  "runtime_mode": "instruction",
+  "requires": [],
+  "python_dependencies": {},
+  "software": "VASP",
+  "category": "molecular_design",
+  "source": {
+    "repository": "internal",
+    "path": "hpc-software-skills/按软件分类计算skill/VASP/vasp-dos"
+  }
+}

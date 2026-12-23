@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "name": "orca-irc",
+  "slug": "orca-irc",
+  "description": "Use when ORCA is requested for 内禀反应坐标（从已验证鞍点沿负曲率模式双向积分）。",
+  "runtime_mode": "instruction",
+  "requires": [],
+  "python_dependencies": {},
+  "software": "ORCA",
+  "category": "molecular_design",
+  "source": {
+    "repository": "internal",
+    "path": "hpc-software-skills/按软件分类计算skill/ORCA/orca-irc"
+  }
+}

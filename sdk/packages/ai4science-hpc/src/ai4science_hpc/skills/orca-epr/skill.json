@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "name": "orca-epr",
+  "slug": "orca-epr",
+  "description": "Use when ORCA is requested for 电子顺磁共振（对未配对电子态求g张量与超精细耦合）。",
+  "runtime_mode": "instruction",
+  "requires": [],
+  "python_dependencies": {},
+  "software": "ORCA",
+  "category": "molecular_design",
+  "source": {
+    "repository": "internal",
+    "path": "hpc-software-skills/按软件分类计算skill/ORCA/orca-epr"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "name": "gromacs-npt",
+  "slug": "gromacs-npt",
+  "description": "Use when GROMACS is requested for 恒压平衡（按体系维度选择压力耦合并跟踪体积）。",
+  "runtime_mode": "instruction",
+  "requires": [],
+  "python_dependencies": {},
+  "software": "GROMACS",
+  "category": "molecular_design",
+  "source": {
+    "repository": "internal",
+    "path": "hpc-software-skills/按软件分类计算skill/GROMACS/gromacs-npt"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "name": "ovito-dxa",
+  "slug": "ovito-dxa",
+  "description": "Use when OVITO is requested for 位错提取（指定参考晶格提取位错线及柏氏矢量）。",
+  "runtime_mode": "instruction",
+  "requires": [],
+  "python_dependencies": {},
+  "software": "OVITO",
+  "category": "molecular_design",
+  "source": {
+    "repository": "internal",
+    "path": "hpc-software-skills/按软件分类计算skill/OVITO/ovito-dxa"
+  }
+}

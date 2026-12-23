@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "name": "ansys-em",
+  "slug": "ansys-em",
+  "description": "Use when ANSYS is requested for 电磁场（定义材料激励与外域边界并求场强）。",
+  "runtime_mode": "instruction",
+  "requires": [],
+  "python_dependencies": {},
+  "software": "ANSYS",
+  "category": "general",
+  "source": {
+    "repository": "internal",
+    "path": "hpc-software-skills/按软件分类计算skill/ANSYS/ansys-em"
+  }
+}

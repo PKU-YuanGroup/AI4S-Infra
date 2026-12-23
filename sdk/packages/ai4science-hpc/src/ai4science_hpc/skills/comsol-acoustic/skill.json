@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "name": "comsol-acoustic",
+  "slug": "comsol-acoustic",
+  "description": "Use when COMSOL is requested for 声场分析（设置声源介质和辐射边界后扫频）。",
+  "runtime_mode": "instruction",
+  "requires": [],
+  "python_dependencies": {},
+  "software": "COMSOL",
+  "category": "general",
+  "source": {
+    "repository": "internal",
+    "path": "hpc-software-skills/按软件分类计算skill/COMSOL/comsol-acoustic"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "name": "xtb-thermo",
+  "slug": "xtb-thermo",
+  "description": "Use when xTB is requested for 热化学与自由能（按温度压力汇总零点能和配分函数）。",
+  "runtime_mode": "instruction",
+  "requires": [],
+  "python_dependencies": {},
+  "software": "xTB",
+  "category": "molecular_design",
+  "source": {
+    "repository": "internal",
+    "path": "hpc-software-skills/按软件分类计算skill/xTB/xtb-thermo"
+  }
+}

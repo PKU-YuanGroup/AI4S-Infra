@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "name": "abaqus-harmonic",
+  "slug": "abaqus-harmonic",
+  "description": "Use when Abaqus is requested for 谐响应分析（在目标频带扫频导出幅值和相位）。",
+  "runtime_mode": "instruction",
+  "requires": [],
+  "python_dependencies": {},
+  "software": "Abaqus",
+  "category": "general",
+  "source": {
+    "repository": "internal",
+    "path": "hpc-software-skills/按软件分类计算skill/Abaqus/abaqus-harmonic"
+  }
+}

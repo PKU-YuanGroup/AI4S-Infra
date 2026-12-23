@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "name": "qe-cohesive",
+  "slug": "qe-cohesive",
+  "description": "Use when Quantum ESPRESSO is requested for 内聚能（比较自旋极化孤立原子与固体每原子能）。",
+  "runtime_mode": "instruction",
+  "requires": [],
+  "python_dependencies": {},
+  "software": "Quantum ESPRESSO",
+  "category": "molecular_design",
+  "source": {
+    "repository": "internal",
+    "path": "hpc-software-skills/按软件分类计算skill/Quantum ESPRESSO/qe-cohesive"
+  }
+}

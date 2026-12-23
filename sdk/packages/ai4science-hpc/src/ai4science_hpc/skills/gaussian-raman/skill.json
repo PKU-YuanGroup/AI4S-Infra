@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "name": "gaussian-raman",
+  "slug": "gaussian-raman",
+  "description": "Use when Gaussian 16 is requested for 拉曼光谱（求极化率导数并按激光波长和温度转换活性）。",
+  "runtime_mode": "instruction",
+  "requires": [],
+  "python_dependencies": {},
+  "software": "Gaussian 16",
+  "category": "molecular_design",
+  "source": {
+    "repository": "internal",
+    "path": "hpc-software-skills/按软件分类计算skill/Gaussian 16/gaussian-raman"
+  }
+}

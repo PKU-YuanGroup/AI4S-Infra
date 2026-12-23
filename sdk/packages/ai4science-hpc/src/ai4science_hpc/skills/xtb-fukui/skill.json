@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "name": "xtb-fukui",
+  "slug": "xtb-fukui",
+  "description": "Use when xTB is requested for Fukui函数（在固定几何计算增减电子的密度差）。",
+  "runtime_mode": "instruction",
+  "requires": [],
+  "python_dependencies": {},
+  "software": "xTB",
+  "category": "molecular_design",
+  "source": {
+    "repository": "internal",
+    "path": "hpc-software-skills/按软件分类计算skill/xTB/xtb-fukui"
+  }
+}

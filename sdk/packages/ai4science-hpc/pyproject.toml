@@ -4,8 +4,8 @@ build-backend = "hatchling.build"
 
 [project]
 name = "ai4science-hpc"
-version = "0.1.0"
-description = "CLI SDK for AI4Science HPC (SCNet) jobs."
+version = "0.2.0"
+description = "CLI SDK for AI4Science HPC jobs."
 requires-python = ">=3.11"
 license = { text = "MIT" }
 authors = [{ name = "AI4Science HPC contributors" }]

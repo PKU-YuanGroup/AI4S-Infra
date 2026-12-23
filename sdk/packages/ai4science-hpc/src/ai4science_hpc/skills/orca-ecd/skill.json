@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "name": "orca-ecd",
+  "slug": "orca-ecd",
+  "description": "Use when ORCA is requested for 电子圆二色谱（按旋光强度带符号展宽并加权构象）。",
+  "runtime_mode": "instruction",
+  "requires": [],
+  "python_dependencies": {},
+  "software": "ORCA",
+  "category": "molecular_design",
+  "source": {
+    "repository": "internal",
+    "path": "hpc-software-skills/按软件分类计算skill/ORCA/orca-ecd"
+  }
+}

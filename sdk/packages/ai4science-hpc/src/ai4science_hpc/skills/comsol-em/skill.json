@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "name": "comsol-em",
+  "slug": "comsol-em",
+  "description": "Use when COMSOL is requested for 电磁场（定义材料激励与外域边界并求场强）。",
+  "runtime_mode": "instruction",
+  "requires": [],
+  "python_dependencies": {},
+  "software": "COMSOL",
+  "category": "general",
+  "source": {
+    "repository": "internal",
+    "path": "hpc-software-skills/按软件分类计算skill/COMSOL/comsol-em"
+  }
+}

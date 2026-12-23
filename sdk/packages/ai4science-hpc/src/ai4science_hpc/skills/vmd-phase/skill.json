@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "name": "vmd-phase",
+  "slug": "vmd-phase",
+  "description": "Use when VMD is requested for 分子轨道渲染（读取轨道振幅网格并以相反颜色绘制正负相位）。",
+  "runtime_mode": "instruction",
+  "requires": [],
+  "python_dependencies": {},
+  "software": "VMD",
+  "category": "molecular_design",
+  "source": {
+    "repository": "internal",
+    "path": "hpc-software-skills/按软件分类计算skill/VMD/vmd-phase"
+  }
+}
